@@ -1,0 +1,640 @@
+{
+ "opens": "2027-01-03",
+ "sealedAt": "2027-01-01T15:04:47.480Z",
+ "basedOn": {
+  "from": "2026-12-06",
+  "to": "2026-12-27",
+  "source": "GenRank.com"
+ },
+ "rule": {
+  "id": "first-name-1",
+  "src/firstname.mjs": "9ebe140b05bbeee2d3d5367522453e43a6cd835d8b901f2ea6beba85c2ff26aa"
+ },
+ "all": "f0a3b9744608f3e6c5e57ba32e9b4fce839853cdd5d257a2305c25a02d85be2a",
+ "envelopes": [
+  {
+   "no": 1,
+   "slug": "plants-best-general-2",
+   "question": "개업 선물로 좋은 식물 추천해 줘",
+   "sha256": "2980e2e11f3068e6a64fea0ef05d5693d78fb29617c35351c17b946dd2fb8401"
+  },
+  {
+   "no": 2,
+   "slug": "shopping-best-general",
+   "question": "명품 쇼핑하기 좋은 백화점 어디야?",
+   "sha256": "236845ba90c448eae3c1b1c3c21eec22650a4c52b59f5ab515d9026d25640b86"
+  },
+  {
+   "no": 3,
+   "slug": "products-best-general-2",
+   "question": "부모님 선물로 인기 있는 브랜드 추천해 줘",
+   "sha256": "1bf838352515d22ace97e91d4405192259a6ed6ecdc3b4282c10a25599454c33"
+  },
+  {
+   "no": 4,
+   "slug": "travel-countries-best-general",
+   "question": "역사와 문화 볼거리 많은 나라 추천해 줘",
+   "sha256": "8498cbfd4227d7d40736e94bb7053bc136e189c13268c7192de80ae3298049c4"
+  },
+  {
+   "no": 5,
+   "slug": "travel-countries-best-general-2",
+   "question": "첫 해외여행으로 가기 좋은 나라 추천해 줘",
+   "sha256": "2a7ba69ce4d7202c2d8746ae1e4c0a4b34a6185b807bd8fe2b37f404dd9c8d61"
+  },
+  {
+   "no": 6,
+   "slug": "travel-countries-best-general-4",
+   "question": "물가 싸고 여행하기 좋은 나라 추천해 줘",
+   "sha256": "625d8ced6570471e2fa31aa3428851cb1f5b30b6a0bbb9559d5662bd768a42bb"
+  },
+  {
+   "no": 7,
+   "slug": "travel-mountains-best-general-2",
+   "question": "겨울 눈꽃 산행하기 좋은 산 어디야?",
+   "sha256": "95c60d5659457e06e2d332457ff11da51270f29b5767b43e68de8c82736e6653"
+  },
+  {
+   "no": 8,
+   "slug": "cities-live-ko",
+   "question": "가장 살기 좋은 도시는 어디인가?",
+   "sha256": "7af75a9d818cfa266bad1c4b8f0c2d9cf0d769530ebbc43e382db62c7dd04c5c"
+  },
+  {
+   "no": 9,
+   "slug": "museums-world-ko",
+   "question": "세계 최고의 박물관은 어디인가?",
+   "sha256": "543846af7580c04c490897779dd43ea1a98caa6178c1ff9bb8f0910561a8a3dd"
+  },
+  {
+   "no": 10,
+   "slug": "cultural-best-general-8",
+   "question": "국내 박물관 중에 가볼 만한 곳 추천해 줘",
+   "sha256": "a3864fd8a2f3cf110eff4490c9684e6bf421cb644e1c6ee9a48a0d2dadc399ae"
+  },
+  {
+   "no": 11,
+   "slug": "entertainment-best-general-10",
+   "question": "국내 테마파크 추천해 줘",
+   "sha256": "0307a28e2158a87934e5fd4d99a746e91d597ef7362083c88351fc230f3d4dea"
+  },
+  {
+   "no": 12,
+   "slug": "travel-agencies-package-tours-ko",
+   "question": "패키지 여행에 가장 좋은 여행사는?",
+   "sha256": "25577420d8cfdd5d959faba9a9ff5cdc984240a572da801a3a0e84fe95c97302"
+  },
+  {
+   "no": 13,
+   "slug": "airlines-overall-ko",
+   "question": "최고의 항공사는 어디인가요?",
+   "sha256": "4f7c3850cd5325e64ca5447821a50161654aadedbd5bc0a38ae4a93604119570"
+  },
+  {
+   "no": 14,
+   "slug": "travel-airlines-best-general-3",
+   "question": "비즈니스석 좋은 항공사 추천해 줘",
+   "sha256": "1e7a0fb022577212563bf6f0d2a31afb78805fa5e55a44bed98350252b8beb85"
+  },
+  {
+   "no": 15,
+   "slug": "comedy-tv-series-ever-made-ko",
+   "question": "역대 최고의 코미디 TV 시리즈는?",
+   "sha256": "21ea1d7d9c4c072e0c3cf728867cf2dbc60b72a3d2f4b4889eda3d016d66fa6b"
+  },
+  {
+   "no": 16,
+   "slug": "korean-movies-internationally-acclaimed-ko",
+   "question": "국제적으로 인정받은 한국 영화는?",
+   "sha256": "58200eaa0aecde16196b7b30e2145157bd9ff8fa705cdcdeb1bc4794591d92c4"
+  },
+  {
+   "no": 17,
+   "slug": "tv-talk-best-general-2",
+   "question": "요즘 재밌는 웹예능 토크 콘텐츠 추천해 줘",
+   "sha256": "261dec8353e0328ea6405d45e34f0bf71d0e940b0f0aa498067767dbe154a80f"
+  },
+  {
+   "no": 18,
+   "slug": "orgs-media-best-general-2",
+   "question": "드라마 잘 만드는 제작사 어디야?",
+   "sha256": "4761100befe2591de8ec16e2113fdb348bce9b6d11b95327ef9ac7bca1464097"
+  },
+  {
+   "no": 19,
+   "slug": "science-fiction-novels-ever-written-ko",
+   "question": "역대 최고의 SF 소설은?",
+   "sha256": "ddfd4247101d30901f48cfd6e393fbd9ada86068b9dd6badf94cc60d9e295259"
+  },
+  {
+   "no": 20,
+   "slug": "romance-novels-all-time-ko",
+   "question": "역대 최고의 로맨스 소설은?",
+   "sha256": "844dcbd6c5e8753b077bfff58ac51be7551a415ca37d0fa1199acfd2f1e3f58d"
+  },
+  {
+   "no": 21,
+   "slug": "books-selfhelp-best-general-2",
+   "question": "습관 만드는 데 도움 되는 책 추천해 줘",
+   "sha256": "d443bf2a5343d8567771f6df594f0b5995737969af484b0574977749c916a3bc"
+  },
+  {
+   "no": 22,
+   "slug": "online-best-general-4",
+   "question": "전자책 구독 앱 뭐가 좋아?",
+   "sha256": "e6e3e0ea7bec0e926b2c6564dbc406c0646123d7bc3e237a036260dae6ba7b3d"
+  },
+  {
+   "no": 23,
+   "slug": "greatest-classical-composers-all-time-ko",
+   "question": "역대 최고의 클래식 작곡가는 누구인가?",
+   "sha256": "4f85a82adfdc95a14abb65e15047ceeff7b26a91a8126ebc8f22d6cf42066c6b"
+  },
+  {
+   "no": 24,
+   "slug": "latin-musicians-popular-worldwide-ko",
+   "question": "전 세계에서 가장 인기 있는 라틴 음악가는?",
+   "sha256": "4f5a094da45e03e3f1bbd80d61e3041a08cac0598ae0afd412b0499fc74e3841"
+  },
+  {
+   "no": 25,
+   "slug": "greatest-pop-artists-all-time-ko",
+   "question": "역대 최고의 팝 아티스트는 누구인가?",
+   "sha256": "9b1fbd3dcd7234e645c9aa4b6380ac4969c87af418d968c2f98530a98c6cd74e"
+  },
+  {
+   "no": 26,
+   "slug": "greatest-rock-bands-all-time-ko",
+   "question": "역대 최고의 록 밴드는?",
+   "sha256": "c5013875572ada7eb8adb4cec8e23d1f4f25868850039177abb8f6c24bb8f48a"
+  },
+  {
+   "no": 27,
+   "slug": "music-pop-best-general-3",
+   "question": "2000년대 팝 레전드 가수 누구야?",
+   "sha256": "3e2b6479110b4837f12501f123030be125d2c37f5954304a9172e3b8f67c3039"
+  },
+  {
+   "no": 28,
+   "slug": "music-trot-best-general",
+   "question": "요즘 인기 있는 트로트 가수 누구야?",
+   "sha256": "3184002df9e2324fbe65768953bcf3c94c4cc8360b9fa0f998cd5c771a41d2fb"
+  },
+  {
+   "no": 29,
+   "slug": "music-kpop-best-general-3",
+   "question": "역대 레전드 아이돌 그룹 누구야?",
+   "sha256": "46c29f574b71fc6f50a43231ac161c1b975656850feca36be3fde8ecca6f1701"
+  },
+  {
+   "no": 30,
+   "slug": "k-pop-groups-influential-globally-ko",
+   "question": "글로벌하게 가장 영향력 있는 케이팝 그룹은?",
+   "sha256": "cc6b8fc2d1b8dc174296bbce31c1bef409a546eec04b24f51303a556529ca1ce"
+  },
+  {
+   "no": 31,
+   "slug": "podcasts-best-general-3",
+   "question": "경제 팟캐스트 추천해 줘",
+   "sha256": "40995779b80f08aa5e7a8c78b69082ade41c5950c1c16d5ef2f7b4c25f7b9cc4"
+  },
+  {
+   "no": 32,
+   "slug": "music-best-general",
+   "question": "역대 최고의 한국 가수는 누구야?",
+   "sha256": "e4e266212b6659e63ec6b2e1668d68f757257a9e823c9cd50744ef0dcc8b2ea5"
+  },
+  {
+   "no": 33,
+   "slug": "entertainment-best-general",
+   "question": "해외에서 인기 많은 국내 배우 누구야?",
+   "sha256": "caf84e462882ce92b9a0d65bf45a6b2c54ecfdc6bfaa3469f0e6d4c4d449368c"
+  },
+  {
+   "no": 34,
+   "slug": "entertainment-best-general-2",
+   "question": "요즘 가장 인기 있는 예능인 누구야?",
+   "sha256": "ba4feff3d3770e24640f9307014ecd9ceac73a34c3fce457ca2080539af3079b"
+  },
+  {
+   "no": 35,
+   "slug": "creators-best-general",
+   "question": "구독자 많은 국내 유튜버 순위 알려줘",
+   "sha256": "b9562ae1e515c5f72bdc036bb691b7704c7148faedb6eaf9640ebbcd0c463bd2"
+  },
+  {
+   "no": 36,
+   "slug": "influential-content-creators-online-ko",
+   "question": "온라인에서 가장 영향력 있는 콘텐츠 크리에이터는 누구인가?",
+   "sha256": "e6b6444db72de8fbabc9f6da26ce4ff69c644bfc20a636e4e288f899ecf952b5"
+  },
+  {
+   "no": 37,
+   "slug": "influential-business-leaders-world-ko",
+   "question": "세계에서 가장 영향력 있는 기업인은 누구인가?",
+   "sha256": "21629edeb5de864d0ea15a298d978ad6107bd1d6ffc098c9d598e17b3079d4a4"
+  },
+  {
+   "no": 38,
+   "slug": "greatest-athletes-all-time-ko",
+   "question": "역대 최고의 운동선수는 누구인가?",
+   "sha256": "163bbfbefc0ca25ac8f5a0c2b454ee89a928db26c6fabeaf68e993cf3b9122c8"
+  },
+  {
+   "no": 39,
+   "slug": "historical-best-general",
+   "question": "우리 역사에서 가장 존경받는 위인은 누구야?",
+   "sha256": "b40abfae73f0f94ebf316724a64d04943bf2bb327c645eccac3c98eea4f15d3b"
+  },
+  {
+   "no": 40,
+   "slug": "pop-stars-influential-today-ko",
+   "question": "오늘날 가장 영향력 있는 팝 스타는?",
+   "sha256": "11e2fa6752feff8d0036008370f3557778386fd041bbb92f922b8cb9e46844e3"
+  },
+  {
+   "no": 41,
+   "slug": "sports-clubs-valuable-world-ko",
+   "question": "세계에서 가치가 가장 높은 스포츠 구단은?",
+   "sha256": "6be66de1e50317705fcac1a1b926312da1c01fd76ac3bd48629b4dd5188a5f91"
+  },
+  {
+   "no": 42,
+   "slug": "orgs-sports-best-general-2",
+   "question": "국내 프로축구 명문 구단 어디야?",
+   "sha256": "d4952130909876c9b34776cd42d6ff23f793ca70de07eb281a39e12de14b3b82"
+  },
+  {
+   "no": 43,
+   "slug": "sports-best-general-5",
+   "question": "국내 마라톤 대회 중에 유명한 거 뭐 있어?",
+   "sha256": "4e1140af707e4b6a4d44304e2a7e8681e71a5325882f53ff3821aba41650cacf"
+  },
+  {
+   "no": 44,
+   "slug": "gaming-esports-best-general-2",
+   "question": "해외 e스포츠 명문 구단 어디야?",
+   "sha256": "a3c7ed1e663df15d8aa2e7ce17ec7bab9e049453e07718c4c2628e6010c31fbc"
+  },
+  {
+   "no": 45,
+   "slug": "gaming-pc-best-general",
+   "question": "PC방 인기 게임 순위 알려줘",
+   "sha256": "4581de6e74af612d395d8066ba43239a840935a8557d1cf087da89da2e665212"
+  },
+  {
+   "no": 46,
+   "slug": "vr-games-available-ko",
+   "question": "가장 좋은 VR 게임은?",
+   "sha256": "1568f49d21a71b649499af5651aae4410b8561df04aaa72e05172e7acf9078e8"
+  },
+  {
+   "no": 47,
+   "slug": "vr-games-beginners-ko",
+   "question": "초보자에게 가장 좋은 VR 게임은?",
+   "sha256": "6f61dcd67f823299166651bc54b63d911634d8f99211189218e2c060919022ff"
+  },
+  {
+   "no": 48,
+   "slug": "messaging-apps-privacy-conscious-users-ko",
+   "question": "프라이버시 보호에 강한 메신저 앱은?",
+   "sha256": "4f9632671ab4ce94eab7a5bc081a96693c987d69e47e2d3e1b11b3ec36543643"
+  },
+  {
+   "no": 49,
+   "slug": "creative-drawing-best-general",
+   "question": "무료로 쓸 만한 드로잉 프로그램 뭐 있어?",
+   "sha256": "133d483180f131d2cec94ef4af7afb7772e88570531534a78216b97cb862f3fb"
+  },
+  {
+   "no": 50,
+   "slug": "creative-graphics-best-general",
+   "question": "카드뉴스나 썸네일 쉽게 만드는 디자인 툴 추천해 줘",
+   "sha256": "f83417362c39117b424f1a11731d92718b5e3a394119c82731eca882b9ec6fb6"
+  },
+  {
+   "no": 51,
+   "slug": "graphic-design-software-beginners-ko",
+   "question": "디자인 입문자에게 가장 좋은 그래픽 디자인 소프트웨어는?",
+   "sha256": "c9eafcbb9b2d010d25bb138d2030cf5587b780c3d2c9d3d8f1f1fce71f6806cc"
+  },
+  {
+   "no": 52,
+   "slug": "creative-videoediting-best-general-2",
+   "question": "자막 자동으로 달아 주는 영상 편집 프로그램 있어?",
+   "sha256": "e2249d1987f905d377d1e548fcbb687dc0d13f577e8ce41ac03143280b9c97fa"
+  },
+  {
+   "no": 53,
+   "slug": "ai-voice-generation-tools-ko",
+   "question": "가장 좋은 AI 음성 생성 도구는?",
+   "sha256": "71cdb4041817be9d143c904779f91830c9ed69e306d89d6160ceea83a5dbc733"
+  },
+  {
+   "no": 54,
+   "slug": "ai-assistants-best-general-2",
+   "question": "무료로 쓸 수 있는 AI 챗봇 뭐가 좋아?",
+   "sha256": "94537a0b84eb5a887d209b0399f4b4326c23fe42b12b9b12a959c5927e608414"
+  },
+  {
+   "no": 55,
+   "slug": "3d-modeling-animation-tools-ko",
+   "question": "가장 뛰어난 3D 모델링 및 애니메이션 소프트웨어는?",
+   "sha256": "db86b12b8eeecb583f085d3d0b13db884e3bccef072647de3920f0f364ab90f2"
+  },
+  {
+   "no": 56,
+   "slug": "code-editors-ides-ko",
+   "question": "가장 좋은 코드 에디터와 IDE는?",
+   "sha256": "f68989ff37365b904062dcc291fcceb3fa8bbb18ba66d0632843de26ef329f7d"
+  },
+  {
+   "no": 57,
+   "slug": "ecommerce-best-general-2",
+   "question": "중고거래 앱 뭐가 좋아?",
+   "sha256": "86a53e24a38d7a5901b168b1f83682aac5bca4b153f34a9bd20929404498dd02"
+  },
+  {
+   "no": 58,
+   "slug": "ecommerce-platforms-best-general",
+   "question": "처음 온라인 판매할 때 입점하기 좋은 오픈마켓은?",
+   "sha256": "71594ce6649434c90cd559454c78f9858405c60c464c692da465499d30bd3231"
+  },
+  {
+   "no": 59,
+   "slug": "entertainment-videostreaming-best-general-3",
+   "question": "국내 드라마랑 예능 보기 좋은 OTT는?",
+   "sha256": "1516f6eb58574fc19f7a68bd161d13f07f4ca1beb56adc389db680df520baf32"
+  },
+  {
+   "no": 60,
+   "slug": "navigation-apps-avoiding-traffic-while-driving-ko",
+   "question": "운전할 때 막히는 길 피하기 좋은 내비게이션 앱은?",
+   "sha256": "6ebb59237219d2ee0744f80d73a92699458c02aa166d7721f65580a94a13a080"
+  },
+  {
+   "no": 61,
+   "slug": "lifestyle-navigation-best-general",
+   "question": "대중교통 길찾기 앱 뭐가 좋아?",
+   "sha256": "aa9fddb9b94ad97127b9d10e42ecc119b1294fa25690411f6b3bee57dcdf152e"
+  },
+  {
+   "no": 62,
+   "slug": "social-networks-best-general",
+   "question": "요즘 20대가 많이 쓰는 SNS 뭐야?",
+   "sha256": "dacc5cea125f625918b62dddd73d031f6d614f0c63e0de6a738c40dd03c73657"
+  },
+  {
+   "no": 63,
+   "slug": "cloud-storage-file-sharing-services-ko",
+   "question": "가장 좋은 클라우드 스토리지 서비스는?",
+   "sha256": "29f30d177729e917f2f2cee7a06acb8db4aaaa56e72a52fd8d05069b5875f6df"
+  },
+  {
+   "no": 64,
+   "slug": "extensions-best-general-2",
+   "question": "웹페이지 번역해 주는 확장 프로그램 뭐가 좋아?",
+   "sha256": "3bcd468b91513854d034167182864a209f99eb6f9823ea037cf9a23841249d03"
+  },
+  {
+   "no": 65,
+   "slug": "web-browsers-ko",
+   "question": "가장 좋은 웹 브라우저는?",
+   "sha256": "134c37841a5facca0d9952c38e171fa9754add599f7b044d4da22e1f25cb64eb"
+  },
+  {
+   "no": 66,
+   "slug": "lifestyle-navigation-best-general-3",
+   "question": "해외여행 가서 쓰기 좋은 지도 앱은?",
+   "sha256": "76b22c43fb2e4416e68522e09b1c4def3d512c27b72901bc0d21830d1ce1ddb7"
+  },
+  {
+   "no": 67,
+   "slug": "video-editing-software-beginners-ko",
+   "question": "초보자에게 가장 좋은 영상 편집 프로그램은?",
+   "sha256": "1c0eca04342a3e1b50ac0e3e843a08e2960fc161d2f56c249ac0cc9979a471e0"
+  },
+  {
+   "no": 68,
+   "slug": "philosophy-best-general",
+   "question": "삶에 도움 되는 철학 사상 추천해 줘",
+   "sha256": "d6c06da2269cd14d8ea0558cae3fe5f7a31d238983d85f75164008cacd4ed9c5"
+  },
+  {
+   "no": 69,
+   "slug": "languages-best-general-2",
+   "question": "한국인이 배우기 쉬운 외국어 뭐야?",
+   "sha256": "f6ae5dcfc5d83011cbf232a7a34178541a57bd45ea25019efbb690a3fc25ce22"
+  },
+  {
+   "no": 70,
+   "slug": "learning-choose-general",
+   "question": "코딩 처음 배울 때 어떤 언어가 좋아?",
+   "sha256": "a3bdcba6dcf2b7f0ef8fc3895dcf22c970b73c0ed7895317f247d19bee8e7fe3"
+  },
+  {
+   "no": 71,
+   "slug": "psychology-best-general-2",
+   "question": "많이 하는 성격 유형 검사 뭐가 있어?",
+   "sha256": "b54b6a9f07526ac01df60ecb828f349550e325b31488d34edb9133bb3f4d4b28"
+  },
+  {
+   "no": 72,
+   "slug": "orgs-education-best-general-2",
+   "question": "이공계 대학원 가기 좋은 학교 추천해 줘",
+   "sha256": "506c202cee3ac3b6be6b3dd897c134c41a1d35129a362b7cc8a375a95de2b955"
+  },
+  {
+   "no": 73,
+   "slug": "orgs-government-best-general",
+   "question": "취준생한테 인기 많은 공기업 어디야?",
+   "sha256": "8602cc8fb1f8e37099ccf8345e76696b779f09905040e6040aa876459efc4577"
+  },
+  {
+   "no": 74,
+   "slug": "management-frameworks-widely-used-ko",
+   "question": "가장 널리 쓰이는 경영 프레임워크는?",
+   "sha256": "26664aebe63d0f6f4a7d9b33e47db00c451c5e777dfa1c0c052053a87369ec47"
+  },
+  {
+   "no": 75,
+   "slug": "orgs-communities-best-general",
+   "question": "요즘 사람들이 많이 하는 커뮤니티 사이트 어디야?",
+   "sha256": "f24ff38e396ecfbe4f75403ec28a336856adf0e664b35d8702070ac272ccb761"
+  },
+  {
+   "no": 76,
+   "slug": "awards-best-general",
+   "question": "세계에서 가장 권위 있는 상은 뭐야?",
+   "sha256": "093f01f1cbe36b854c3326dcb2effa4f2d0f8ab8b507b787e20c570200abcd32"
+  },
+  {
+   "no": 77,
+   "slug": "valuable-brands-world-ko",
+   "question": "세계에서 가장 가치 있는 브랜드는?",
+   "sha256": "193ee45d3be5410f70c67de2d79cc14b4f7fb3d1edcf038b77cfc9a78090f609"
+  },
+  {
+   "no": 78,
+   "slug": "cat-breeds-affectionate-ko",
+   "question": "가장 애교 많은 고양이 품종은?",
+   "sha256": "33d59660413effdea498a6f97229984077f036da81c627727d82dd57eaa45a93"
+  },
+  {
+   "no": 79,
+   "slug": "dogs-best-general-3",
+   "question": "국내에서 많이 키우는 강아지 품종 순위 알려줘",
+   "sha256": "7f921153497617c3892bbf3ed89c2f488367146796d80f7bd6cba277d63050be"
+  },
+  {
+   "no": 80,
+   "slug": "food-water-best-general",
+   "question": "물맛 좋은 생수 브랜드 추천해 줘",
+   "sha256": "d51f7007a8c22bd0f1132f756f90834003ac3c15e87035f5429fb093c886edbf"
+  },
+  {
+   "no": 81,
+   "slug": "instant-noodles-ready-meals-ko",
+   "question": "가장 맛있는 라면과 간편식은?",
+   "sha256": "85bd320392a0388ebe45a4ad377652e8b658c9705539600189cdffb1f6418c8c"
+  },
+  {
+   "no": 82,
+   "slug": "furniture-brands-offer-value-money-ko",
+   "question": "가성비 좋은 가구 브랜드는?",
+   "sha256": "fcee5431fb82dabb9f938b82b533fde9e14aba3d66d6b5dc744cebc7154d417a"
+  },
+  {
+   "no": 83,
+   "slug": "home-appliance-brands-reliable-ko",
+   "question": "가장 믿을 만한 가전 브랜드는?",
+   "sha256": "bfa86ea1bbafd243c712d49424de96a8c64b866e4055c982c9346f4e8c65f03f"
+  },
+  {
+   "no": 84,
+   "slug": "home-water-purifiers-best-general",
+   "question": "정수기 브랜드 순위 알려줘",
+   "sha256": "c85287e5912ffceae05d7323d1c47877ef260b28ec5de9859fbe813745b4ccc7"
+  },
+  {
+   "no": 85,
+   "slug": "home-air-best-heating",
+   "question": "온수매트 좋은 브랜드 추천해 줘",
+   "sha256": "4b3e2575038a2a89b9c1ac38d0ae77c1843643948567c9dc92741e7fca0b3e4d"
+  },
+  {
+   "no": 86,
+   "slug": "electronics-peripherals-best-general-3",
+   "question": "손목 편한 버티컬 마우스 추천해 줘",
+   "sha256": "92f24ffc1ea21bc8ed3f399a9186ea1fab803b7c2307f98b8bedcb8d3c301aa6"
+  },
+  {
+   "no": 87,
+   "slug": "beauty-oral-best-electric-toothbrush",
+   "question": "음파 전동칫솔 좋은 브랜드 추천해 줘",
+   "sha256": "4b56247b251366f642145dce8a767c10cc033d0b5982a5a9be5a8deb44237df3"
+  },
+  {
+   "no": 88,
+   "slug": "music-best-general-6",
+   "question": "업라이트 피아노 브랜드 추천해 줘",
+   "sha256": "73ad9832fb4ca1fdd94b140e80ac96a1c99a3a4248d38d539ebfb61bf29c978c"
+  },
+  {
+   "no": 89,
+   "slug": "sports-racquet-best-general-4",
+   "question": "배드민턴 라켓 브랜드 순위 알려줘",
+   "sha256": "ce82ce10aa70c7adbbe1aae06bbbc26c61a54c769c2ba9386996044e5412aa3b"
+  },
+  {
+   "no": 90,
+   "slug": "vehicles-accessories-best-general",
+   "question": "블랙박스 브랜드 순위 알려줘",
+   "sha256": "0db90782c78629205430b60e71ee2dee67e0d83ac7390e8ed2bd5e41a8eccd17"
+  },
+  {
+   "no": 91,
+   "slug": "vehicles-best-general-3",
+   "question": "수입차 브랜드 순위 알려줘",
+   "sha256": "b1df18c97167217956fa4b3d268584d7b8eafc87e563bb10d8a697d6f547820b"
+  },
+  {
+   "no": 92,
+   "slug": "vehicles-best-general",
+   "question": "고장 적은 자동차 브랜드 어디야?",
+   "sha256": "8d7866591982f7ce02e9874dd8e3de6e46f6c59673753eaa9bc63a512a32d633"
+  },
+  {
+   "no": 93,
+   "slug": "baby-nursery-best-baby-crib",
+   "question": "범퍼침대 인기 있는 브랜드 추천해 줘",
+   "sha256": "e81d305c8ca5c24ee26f93832b5599d6728e96a51dff0883c4cb694d3fb6eff7"
+  },
+  {
+   "no": 94,
+   "slug": "diaper-brands-overall-ko",
+   "question": "가장 좋은 기저귀 브랜드는?",
+   "sha256": "c4b97cfd0d861db3f765841eadf8d8d016370737df46e83a4211d9df22d6c1c0"
+  },
+  {
+   "no": 95,
+   "slug": "baby-carriers-best-general-3",
+   "question": "힙시트 인기 있는 브랜드 추천해 줘",
+   "sha256": "cd6140ee02e5327949233293a2aa5ff7869bcf0c0ef90606bd30ccef676901c4"
+  },
+  {
+   "no": 96,
+   "slug": "baby-food-best-general",
+   "question": "믿고 먹일 만한 시판 이유식 브랜드 추천해 줘",
+   "sha256": "a4d7b1bc76f2f105ec3d05a842a887946a90412ca6306d46d6d527df4f4a0349"
+  },
+  {
+   "no": 97,
+   "slug": "food-delivery-services-ko",
+   "question": "가장 좋은 음식 배달 서비스는?",
+   "sha256": "9cf70c7fa67d0c9fdfec5b135c340d3c7167dc3a5ee27e09d058f3bf6ca790fb"
+  },
+  {
+   "no": 98,
+   "slug": "ecommerce-secondhand-best-general-2",
+   "question": "한정판 운동화 리셀 앱 어디가 좋아?",
+   "sha256": "956575c72f33d48b7c18e6eda0ef2310af52d02f188ae28a620b5b4d0e147bb9"
+  },
+  {
+   "no": 99,
+   "slug": "golf-academies-screen-golf-brands-ko",
+   "question": "가장 인기 있는 스크린골프나 골프연습장 브랜드는?",
+   "sha256": "d2dbf708fab322bab38dd241da587372b325ab8a3c15deb196abafc3b5d180c5"
+  },
+  {
+   "no": 100,
+   "slug": "fitness-climbing-best-general-4",
+   "question": "지점 많은 클라이밍장 브랜드 어디야?",
+   "sha256": "ae1c031b4b20323e94db2433c8a3020a3560274dfdf1046868531edc2f077d2e"
+  },
+  {
+   "no": 101,
+   "slug": "study-cafes-best-general",
+   "question": "유명한 스터디카페 프랜차이즈 뭐 있어?",
+   "sha256": "5e29d010e48e007636fbe71e8a1db6c7102113b3da974cef8b57d35196f7f941"
+  },
+  {
+   "no": 102,
+   "slug": "coworking-brands-remote-workers",
+   "question": "원격 근무자에게 가장 좋은 공유오피스 브랜드는?",
+   "sha256": "3fc2d66302f524e66ef92909756d9d32abfe9e9cb7416753cb153efc5bf4600b"
+  },
+  {
+   "no": 103,
+   "slug": "car-rental-companies-long-term-rentals-ko",
+   "question": "장기 렌트에 가장 좋은 렌터카 업체는?",
+   "sha256": "f32ee97b63ec740e12464eaa0dd63d74055abe1b0227c301f888d906f741f136"
+  },
+  {
+   "no": 104,
+   "slug": "telecom-mobile-best-general-2",
+   "question": "고객 만족도 높은 통신사 순위 알려줘",
+   "sha256": "bc0628dec340a3561a8659146f797601b138fc151631401818d2dafd5c9a4511"
+  }
+ ]
+}
