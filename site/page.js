@@ -1,0 +1,47 @@
+// 봉투가 아닌 쪽에서만 쓰는 작은 도움. 이 파일이 없어도 글과 링크는 모두 쓸 수 있다.
+
+// 봉투 고르기: 질문에 든 말로 찾기
+const word = document.querySelector('#word')
+if (word) {
+  const tight = (s) => s.toLowerCase().replace(/\s/g, '')
+  const bunches = [...document.querySelectorAll('.bunch')]
+  const none = document.querySelector('#none')
+  word.hidden = false
+  word.addEventListener('input', () => {
+    const want = tight(word.value)
+    let found = 0
+    for (const b of bunches) {
+      const inGroup = tight(b.querySelector('h3').textContent).includes(want)
+      let here = 0
+      for (const li of b.querySelectorAll('li')) here += !(li.hidden = !inGroup && !tight(li.textContent).includes(want))
+      b.hidden = !here
+      found += here
+    }
+    none.hidden = found > 0
+  })
+}
+
+// 뜯은 봉투: 속에 적었던 글을 받아 지문을 이 자리에서 다시 잰다
+document.addEventListener('click', async (e) => {
+  const a = e.target.closest('a[data-sum]')
+  if (!a || !globalThis.crypto?.subtle) return
+  e.preventDefault()
+  const say = a.parentElement.nextElementSibling ?? a.parentElement.insertAdjacentElement('afterend', document.createElement('div'))
+  say.setAttribute('role', 'status')
+  try {
+    const bytes = await (await fetch(a.href)).arrayBuffer()
+    const sum = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('')
+    const text = document.createElement('pre')
+    text.textContent = new TextDecoder().decode(bytes)
+    const note = document.createElement('p')
+    note.textContent = sum === a.dataset.sum ? `속에 적었던 글이에요. 지문을 다시 재 보니 봉할 때 공개한 것과 같아요. ${sum.slice(0, 16)}…` : '봉할 때 공개한 지문과 달라요. 고친 글이라는 뜻이에요.'
+    say.replaceChildren(note, text)
+  } catch {
+    say.textContent = '글을 받지 못했어요. 잠시 뒤에 다시 눌러 주세요.'
+  }
+})
+
+// 주소에 봉투가 적혀 있으면 펼쳐 둔다. 봉투 이름은 영문뿐이라 주소를 풀 필요가 없다.
+const open = () => document.getElementById(location.hash.slice(1))?.querySelector('details')?.setAttribute('open', '')
+addEventListener('hashchange', open)
+open()

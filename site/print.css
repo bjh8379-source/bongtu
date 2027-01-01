@@ -1,0 +1,25 @@
+/* 인쇄해서 접는 봉투(/print/). 인쇄할 때는 도안만 남긴다. */
+.fold p{text-wrap:pretty}
+.fold label{display:block;margin-top:24px;font-size:14px;color:var(--sub)}
+.fold select{width:100%;height:52px;margin:6px 0 10px;padding:0 38px 0 12px;border:1.5px solid var(--ink);border-radius:2px;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2317171a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;text-overflow:ellipsis;color:var(--ink);font:inherit}
+.fold .button{width:100%;border:0;cursor:pointer;font-family:inherit}
+#sheet{width:100%;height:auto;margin-top:32px;background:#fff;border:1px solid var(--line)}
+#sheet .pen{font-weight:400}
+.fold ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:28px 20px;margin-top:18px}
+.fold li svg{width:100%;height:132px}
+.fold li p{margin-top:10px;font-size:14.5px;line-height:1.55}
+.fold ol+p{margin-top:28px}
+@media (min-width:900px){
+  :root{--wide:960px}
+  .fold{display:grid;grid-template-columns:320px 1fr;column-gap:64px;align-items:start}
+  .fold .how{grid-column:1/-1}
+  .fold ol{grid-template-columns:repeat(4,1fr)}
+  #sheet{margin-top:6px}
+}
+@page{size:A4;margin:0}
+@media print{
+  html,body,.fold{height:100%;margin:0;padding:0;max-width:none;display:block;background:#fff}
+  body>:not(main),.fold>:not(#sheet){display:none!important}
+  /* 프린터가 여백을 따로 두어도 한 쪽을 넘지 않게, 종이에 맞춰 통째로 줄인다 */
+  #sheet{display:block;width:100%;height:100%;margin:0;border:0;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

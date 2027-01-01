@@ -1,0 +1,203 @@
+/* 봉투가 아닌 쪽의 모양. 흰 종이, 검은 잉크, 우편 빨강 하나. 손글씨(.pen)는 친구가 적은 글에만 쓴다. */
+:root{color-scheme:light;--red:#d3222a;--ink:#17171a;--sub:#55555a;--line:#d9d9d4;--paper:#fbfbfa;--pad:20px;--wide:560px;--rim:0 0 1px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{background:#fff;color:var(--ink);font:400 16px/1.7 UI,Pretendard,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+img,svg{display:block}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pen{font-family:Pen,cursive;font-weight:400;line-height:1.1}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+.small{font-size:14px;line-height:1.65;color:var(--sub)}
+
+/* 머리글과 바닥글. 첫 화면의 머리글은 한 줄 설명까지 84px 이고, 봉투가 그만큼 빼고 화면을 채운다 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:calc(var(--wide) + 2*var(--pad));margin:0 auto;padding:12px calc(var(--pad) - 6px) 0 var(--pad)}
+.logo{display:flex;gap:3px;text-decoration:none;padding:8px 0}
+.logo i{display:grid;place-items:center;width:20px;height:25px;border:1.3px solid var(--red);font:600 14px/1 UI,Pretendard,sans-serif}
+.top nav{display:flex}
+.top nav a{padding:12px 6px;font-size:14px;text-decoration:none}
+.top nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:6px}
+.bottom{max-width:calc(var(--wide) + 2*var(--pad));margin:72px auto 0;padding:18px var(--pad) calc(28px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);font-size:13.5px;color:var(--sub)}
+.bottom p+p{margin-top:4px}
+.bottom p+p a{display:inline-block;padding:7px 12px 7px 0;text-decoration:none}
+
+.page{max-width:calc(var(--wide) + 2*var(--pad));margin:0 auto;padding:30px var(--pad) 0}
+.page h1{font-size:25px;line-height:1.35;font-weight:600;letter-spacing:-.01em}
+.page h1+p{margin-top:8px}
+.page h2{font-size:18px;line-height:1.45;font-weight:600}
+.page section{margin-top:56px}
+.page section>h2+*{margin-top:6px}
+.page p+p{margin-top:8px}
+.page p,.page li,.page dd,.bottom p{text-wrap:pretty}
+.page .pen{text-wrap:balance}
+.under{padding-top:0}
+.more{margin-top:14px!important;display:flex;flex-wrap:wrap;gap:2px 18px}
+.more a{padding:6px 0;font-weight:600;font-size:15px}
+.line{max-width:calc(var(--wide) + 2*var(--pad));margin:0 auto;padding:0 var(--pad) 3px;font-size:14px;line-height:1.5;font-weight:400;color:var(--sub)}
+.button{display:grid;place-items:center;min-height:54px;padding:8px 16px;background:var(--ink);color:#fff;font-weight:600;font-size:17px;text-decoration:none;border-radius:2px}
+.button+.small{margin-top:10px}
+
+/* 우편번호 칸과 우표 */
+.pc{display:inline-flex;gap:4px}
+.pc i{display:grid;place-items:center;width:25px;height:31px;border:1.5px solid var(--red);font:400 27px/1 Pen,cursive;padding-top:2px}
+.pc i:nth-child(2n){padding-left:1px;rotate:.01deg}
+.stamp{position:relative;display:block;width:62px}
+.stamp img{width:100%;height:auto}
+.stamp b{position:absolute;left:0;right:0;bottom:8.5%;text-align:center;font:600 9.5px/1 UI,Pretendard,sans-serif;color:var(--red);white-space:nowrap}
+
+/* 봉한 봉투. 앞의 것이 뒤의 것을 덮는다 */
+.mail{position:relative;rotate:var(--r);translate:var(--x) 0;transition:translate .22s cubic-bezier(.2,.7,.3,1)}
+.mail a{position:relative;display:block;height:190px;padding:16px;background:var(--paper) url(draw/paper.svg) var(--cut) calc(var(--cut)*3);box-shadow:var(--rim),0 -3px 9px -3px rgba(0,0,0,.16);text-decoration:none}
+.mail .stamp{position:absolute;right:14px;top:13px}
+.mail:hover,.mail:focus-within{translate:var(--x) -12px}
+.rack{padding:16px 2px 0}
+.rack .mail+.mail{margin-top:-99px}
+.rack a{padding-top:13px}
+.rack .many{margin-left:9px;font-size:13px;color:var(--sub);vertical-align:9px}
+.rack .peek{display:block;margin-top:5px;font-size:24px;white-space:nowrap}
+.stack{padding:18px 2px 0}
+.stack .mail+.mail{margin-top:-88px}
+.stack .q{display:block;padding-right:78px;font-size:calc(31px*var(--s));line-height:1.06;text-wrap:balance}
+
+/* 뜯긴 봉투: 뒷장(안감), 속지, 찢긴 앞장 차례로 겹친다 */
+.torn{--h:58px;position:relative;rotate:var(--r);translate:var(--x) 0;isolation:isolate}
+.torn:before{content:"";position:absolute;z-index:0;left:0;right:0;top:calc(var(--h) - 34px);height:60px;background:url(draw/lining.svg);-webkit-mask:var(--back) 0 0/680px 120px;mask:var(--back) 0 0/680px 120px}
+.slip{position:relative;z-index:1;height:var(--h);margin:0 15px 0 11px;padding:7px 12px 0;background:#fff;box-shadow:var(--rim);display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.front{position:relative;z-index:2;margin-top:-10px;padding:6px 16px 14px;background:var(--paper) url(draw/paper.svg);border:solid rgba(0,0,0,.16);border-width:0 1px 1px;box-shadow:0 2px 5px -1px rgba(0,0,0,.18)}
+.front:before{content:"";position:absolute;left:-1px;right:-1px;top:-32px;height:38px;background:var(--edge) var(--cut) 0/680px 38px repeat-x;pointer-events:none}
+.front:after{content:"";position:absolute;left:-1px;right:-1px;top:-3px;height:9px;border:solid #dadad8;border-width:0 1px}
+.e1{--edge:url(draw/edge1.svg);--back:url(draw/back1.svg)}
+.e2{--edge:url(draw/edge2.svg);--back:url(draw/back2.svg)}
+.e3{--edge:url(draw/edge3.svg);--back:url(draw/back3.svg)}
+.e4{--edge:url(draw/edge4.svg);--back:url(draw/back4.svg)}
+.e5{--edge:url(draw/edge5.svg);--back:url(draw/back5.svg)}
+.e6{--edge:url(draw/edge6.svg);--back:url(draw/back6.svg)}
+
+/* 뜯은 봉투 더미. 맞은 것과 빗나간 것의 크기가 같다 */
+.pile{margin:0 -10px;padding:10px 13px 12px}
+.pile .torn+.torn{margin-top:-7px}
+.pile .slip .name{font-size:calc(28px*var(--s));white-space:nowrap}
+.pile .front{min-height:58px;font-size:24px;text-wrap:balance}
+.pile .front a{text-decoration:none}
+.marks{display:flex;flex:none;gap:1px;margin:2px -3px 0 0}
+.marks i{width:20px;height:20px;background-size:contain;background-repeat:no-repeat}
+.o1{background-image:url(draw/o1.svg)}.o2{background-image:url(draw/o2.svg)}.o3{background-image:url(draw/o3.svg)}
+.x1{background-image:url(draw/x1.svg)}.x2{background-image:url(draw/x2.svg)}.x3{background-image:url(draw/x3.svg)}
+.pile summary{list-style:none;cursor:pointer;padding-right:24px;position:relative}
+.pile summary::-webkit-details-marker{display:none}
+.pile summary:after{content:"";position:absolute;right:3px;top:6px;width:9px;height:9px;border:solid var(--sub);border-width:0 1.5px 1.5px 0;rotate:45deg;transition:rotate .2s}
+.pile [open] summary:after{rotate:225deg;top:11px}
+.in{padding-top:10px;font-size:15px;line-height:1.65}
+.in .more{margin-top:4px!important}
+.in .more a{text-decoration:underline;font-size:14px}
+.heap-of{margin-top:34px!important}
+.heap-of h2{font-size:15px}
+.heap-of .pile{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.sift{display:flex;gap:18px;border:0;margin-top:22px}
+.sift label{display:flex;align-items:center;gap:7px;min-height:44px;font-size:15px;cursor:pointer}
+.sift input{accent-color:var(--ink);width:17px;height:17px}
+.jump{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;color:var(--sub)}
+.jump a{padding:7px 0}
+main:has(#missed:checked) .pile .torn:not(.missed),main:has(#missed:checked) .heap-of:not(:has(.missed)){display:none}
+
+/* 크게 놓은 봉투 한 통 */
+.big{--h:clamp(176px,48vw,236px)}
+.big .slip{margin:0 20px 0 16px;padding:0 10px 22px;justify-content:center;align-items:center}
+.big .name{font-size:calc(min(33vw,178px)*var(--s));line-height:.95;text-align:center;letter-spacing:-.01em;text-wrap:balance}
+.big .front{padding:12px 18px 24px}
+.big .stamp{position:absolute;right:16px;top:12px;width:78px}
+.big .stamp b{font-size:11.5px}
+.big .postmark{position:absolute;right:65px;top:15px;width:122px}
+.big h1.pen{margin-top:64px;font-size:clamp(38px,11vw,56px);font-weight:400;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+.object{margin:4px -6px 0}
+.q-page{padding-top:14px}
+
+.proof{margin-top:30px!important;font-size:17px}
+.proof svg{margin:14px 0 12px}
+
+/* 여섯 곳이 한 말 */
+.said{margin-top:22px!important}
+.said li+li{margin-top:24px}
+.said .who{font-size:14px;font-weight:600;line-height:1.5}
+.said .who span{font-weight:400;color:var(--sub);margin-left:5px}
+.said blockquote,.said .told{margin-top:2px;font-size:17px;line-height:1.68}
+.said .told{color:var(--sub)}
+.said+p{margin-top:26px}
+mark{background:transparent center bottom/100% 7px no-repeat;color:var(--ink);font-weight:600;padding-bottom:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.u1{background-image:url(draw/u1.svg)}.u2{background-image:url(draw/u2.svg)}.u3{background-image:url(draw/u3.svg)}
+
+.seldom{margin-top:14px!important}
+.seldom li{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:9px 2px 7px}
+.seldom .pen{font-size:32px;text-decoration:none}
+.past{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}
+.plain{margin-top:8px}
+.plain a{display:inline-block;padding:7px 0;line-height:1.5;text-decoration-color:var(--line)}
+.plain a:hover{text-decoration-color:var(--ink)}
+.by-name .pen{text-wrap:balance;line-height:1;font-size:calc(104px*var(--s));letter-spacing:-.01em;margin-right:3px}
+
+/* 질문 찾기 */
+#word{width:100%;height:52px;margin-top:14px;padding:0 2px;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:none;font:inherit;font-size:18px;color:inherit;-webkit-appearance:none;appearance:none}
+#word:focus{outline:0;border-bottom-width:3px;margin-bottom:-1.5px}
+#word::-webkit-search-cancel-button{filter:grayscale(1) brightness(0)}
+#word+p{margin-top:10px}
+.bunch{margin-top:26px}
+.bunch h3{font-size:15px;font-weight:600}
+
+/* 아직 안 뜯은 봉투 묶음 */
+.bundle{position:relative;display:block;max-width:340px;height:246px;margin:22px auto 34px!important;text-decoration:none}
+.bundle .heap i,.bundle .heap .pen{position:absolute;left:0;right:0;top:0;height:212px;background:var(--paper) url(draw/paper.svg);box-shadow:var(--rim),0 4px 12px -4px rgba(0,0,0,.25)}
+.bundle .heap i:nth-child(1){translate:5px 17px;rotate:1deg}
+.bundle .heap i:nth-child(2){translate:-4px 13px;rotate:-.8deg}
+.bundle .heap i:nth-child(3){translate:3px 9px;rotate:.4deg}
+.bundle .heap i:nth-child(4){translate:-2px 5px;rotate:-.3deg}
+.bundle .heap .pen{padding:134px 14px 0 176px;font-size:27px;text-wrap:balance}
+.twine{position:absolute;left:0;top:0;width:100%;height:230px;object-fit:none;object-position:0 0}
+.tag{position:absolute;left:150px;top:22px;padding:8px 14px 9px;background:#fff;border:1.5px solid var(--red);box-shadow:0 2px 5px -1px rgba(0,0,0,.25);rotate:3deg;line-height:1.3}
+.tag small{display:block;font-size:11.5px;color:var(--red)}
+.tag b{font-size:20px;font-weight:600}
+.prints{margin-top:18px!important}
+.prints li{border-bottom:1px solid var(--line);padding:10px 0 9px}
+.prints .pen{display:block;font-size:24px}
+.prints code{display:block;margin-top:5px;font:11px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--sub);word-break:break-all}
+
+/* 읽는 쪽 */
+.how h2{margin-top:48px}
+.how h2+*{margin-top:8px}
+.how ul:not([class]){margin:10px 0 12px}
+.how ul:not([class]) li{position:relative;padding-left:16px;margin-top:6px}
+.how ul:not([class]) li:before{content:"";position:absolute;left:1px;top:.82em;width:7px;height:2px;background:var(--red)}
+.when dt{font-weight:600;margin-top:14px}
+.when+p{margin-top:18px}
+pre{margin:12px 0;padding:12px 14px;border:1px solid var(--line);background:#fff;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace}
+
+/* 되돌아온 봉투 */
+.returned{position:relative;height:214px;padding:20px;background:var(--paper) url(draw/paper.svg);box-shadow:var(--rim),0 4px 12px -4px rgba(0,0,0,.25);rotate:-.8deg;margin-bottom:34px}
+.returned>.pen{font-size:36px}
+.returned .pc{position:absolute;right:18px;bottom:18px}
+.label{position:absolute;left:20px;bottom:18px;border:1.5px solid var(--red);color:var(--red);background:#fff;font-size:13px;line-height:1.7;padding:6px 12px 7px;rotate:-3deg}
+.label b,.label span{display:block}
+.label span:before{content:"";display:inline-block;width:10px;height:10px;border:1.2px solid var(--red);margin-right:7px}
+.label .ticked:before{background:url(draw/x1.svg) center/15px no-repeat}
+
+@media (min-width:640px){
+  :root{--wide:600px}
+  .home .top,.home .line{max-width:min(820px,100%)}
+  .page{padding-top:44px}
+  .bottom{max-width:var(--wide);padding-left:0;padding-right:0}
+  .page h1{font-size:29px}
+  .stack .q{font-size:calc(37px*var(--s))}
+  .rack .peek{font-size:27px}
+  .pile .front{font-size:27px}
+}
+@media (max-width:374px){
+  :root{--pad:16px}
+  .top nav a{padding:12px 4px;font-size:13px}
+  .rack .peek{font-size:21px;margin-top:7px}
+  .marks i{width:18px;height:18px}
+  .big .stamp{width:68px}
+  .big .postmark{right:58px;width:106px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.top,.bottom{display:none}}

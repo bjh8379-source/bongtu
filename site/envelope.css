@@ -1,0 +1,207 @@
+/* 봉투. 봉한 동안에는 앞면이 화면을 덮고, 뜯으면 속지가 문서의 흐름에 놓인다.
+   뜯긴 앞면은 화면 아래에 붙어 있어서(.e-rail) 속지가 그 뒤로 드나드는 것처럼 보인다. */
+
+.bongtu{--red:#d3222a;--ink:#17171a;--sub:#55555a;--tear:60px;--lip:82px;--show:134px;--pad:20px;--tall:max(calc(100svh - var(--env-top,0px)),552px);
+  position:relative;display:flow-root;isolation:isolate;height:var(--tall);color:var(--ink);background:#fff;font:400 15px/1.6 UI,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+.bongtu-home{--env-top:84px}
+.bongtu *{box-sizing:border-box;margin:0;padding:0}
+.bongtu button,.bongtu a{font:inherit;color:inherit}
+.bongtu button{background:none;border:0;border-radius:0;cursor:pointer;touch-action:manipulation}
+.bongtu :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.bongtu .pen{font-family:Face,Pen,cursive;font-weight:400;line-height:1.1}
+.bongtu [hidden]{display:none!important}
+.e-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* 봉투 앞장과 뒷장 */
+.e-back{position:absolute;inset:0;background:#e9e9e6 var(--lining,none) 0 0/44px 26px}
+.e-rail{position:absolute;inset:0;z-index:2}
+.e-front{position:absolute;left:0;top:0;width:100%;height:100%;container:front/size;will-change:transform}
+.e-face{position:absolute;inset:0;padding:calc(var(--tear) + 20px) var(--pad) calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+.e-front:before{content:"";position:absolute;inset:calc(var(--tear) + 42px) 0 0;background:#fbfbfa var(--fibres,none) 0 calc(-42px - var(--tear))/260px 260px}
+.bongtu:not([data-ready]) .e-front:before{inset:0} /* 윗부분을 그리기 전에도 흰 봉투로 보이게 */
+.e-front:after{content:"";position:absolute;inset:0;pointer-events:none;clip-path:inset(3px 0 0);box-shadow:inset 9px 0 9px -9px rgba(50,46,38,.34),inset -9px 0 9px -9px rgba(50,46,38,.34),inset 0 -12px 12px -12px rgba(50,46,38,.36)}
+.e-edge{position:absolute;left:0}
+.e-grip{position:absolute;left:0;right:0;top:0;height:calc(var(--tear) + 54px);z-index:1;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.e-grip.on{cursor:grabbing}
+.e-strip{position:absolute;z-index:5;pointer-events:none}
+
+/* 겉에 적힌 것 */
+.e-head{position:relative;flex:none}
+.e-post{display:flex;gap:5px}
+.e-post span{width:26px;height:32px;border:1.6px solid var(--red);display:grid;place-items:center;font:29px/1 Face,Pen,cursive;padding-top:2px}
+.e-post span:nth-child(1){--r:-3deg}.e-post span:nth-child(2){--r:4deg}.e-post span:nth-child(4){--r:-5deg}.e-post span:nth-child(5){--r:3deg}
+.e-post i{font-style:normal;display:block;rotate:var(--r,0deg)}
+.e-who{display:flex;align-items:baseline;flex-wrap:wrap;margin-top:16px;max-width:calc(100% - 92px);font-size:15px;font-weight:600;line-height:1.2}
+.e-who .pen{font-size:46px;line-height:1;margin-right:1px}
+.e-stamp{position:absolute;right:0;top:0;width:80px;height:97px;overflow:visible;filter:drop-shadow(0 .6px .8px rgba(0,0,0,.34))}
+.e-mark{position:absolute;right:50px;top:3px;width:125px;height:55px;overflow:visible;z-index:1}
+.e-note{font-size:clamp(27px,3.6cqh,34px);margin-top:18px}
+.bongtu .e-note{line-height:1.16}
+.e-ask{margin-top:auto;padding-top:14px}
+.e-to{font-size:24px}
+.e-q{display:block;margin-top:5px;letter-spacing:-.01em;text-wrap:balance;font-size:62px}
+.bongtu .e-q{line-height:1.06}
+.e-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:6px 14px}
+.bongtu .e-btn{background:var(--ink);color:#fff;font-weight:600;font-size:17px;border-radius:2px}
+.bongtu .e-btn:active{background:#000}
+.bongtu a.e-btn{text-decoration:none}
+.bongtu .e-btn.line{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.e-panel{margin-top:16px}
+.e-also{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}
+.e-rule{margin-top:10px;font-size:14px;line-height:1.5;color:var(--sub);text-wrap:balance}
+.e-rule+.e-btn{margin:14px 0 2px}
+.e-link{min-height:44px;padding:0 2px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-align:left}
+.bongtu .e-link{font-size:15px;font-weight:600}
+a.e-link{display:inline-flex;align-items:center}
+.bongtu .e-also .e-link{font-size:14px}.bongtu .e-cant{font-weight:400}
+.e-foot{display:flex;align-items:center;gap:18px;margin-top:clamp(0px,2.4cqh,22px)}
+.e-foot .e-link{position:relative;z-index:1;white-space:nowrap}
+.e-foot .e-post{margin-left:auto}
+.bongtu .e-mute{font-size:13px;font-weight:400;color:var(--sub)}
+
+/* 지난 일요일 답 */
+.e-ais{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink);border-width:1.5px 0 0 1.5px}
+.bongtu .e-ais button{min-height:44px;border:1.5px solid var(--ink);border-width:0 1.5px 1.5px 0;font-weight:600;font-size:15px}
+.e-ais button:active{background:#f3f3f1}
+.e-said{font-size:16px;line-height:1.6;max-height:8em;overflow:auto}
+.e-said mark{background:none;color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2.5px;text-underline-offset:3px}
+
+/* 보내는 화면 */
+.e-me{display:block;width:152px;height:52px;margin:0 0 0 -2px;padding:0 2px;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:400 46px/1 Pen,cursive;outline:0}
+.e-me:focus{border-bottom-width:3px}
+.e-me::placeholder{color:#8b8b87;opacity:1}
+.e-field{display:block;margin-top:13px;font-size:13px;line-height:1.3;color:var(--sub)}
+.e-row{display:flex;gap:20px;align-items:center}
+.e-who:has(.e-me){display:block}
+.e-list{position:relative}.e-list .e-link{display:flex;align-items:center}
+.e-list select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.e-list:focus-within .e-link{outline:2px solid var(--ink);outline-offset:3px}
+.e-bets{border:0;display:flex;flex-wrap:wrap;align-items:center;margin:2px -8px 10px}
+.e-bets legend{float:left;padding:0 8px;font-size:14px;color:var(--sub)}
+.e-bets label{position:relative;min-height:44px;padding:0 9px;display:grid;place-items:center;font-weight:600;cursor:pointer}
+.e-bets input,.e-menu input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.e-bets svg{position:absolute;inset:4px 0;width:100%;height:calc(100% - 8px);overflow:visible;pointer-events:none}
+.e-loop{fill:none;stroke:var(--red);stroke-width:2.4;stroke-linecap:round}
+.e-bets input:focus-visible~span,.e-menu input:focus-visible~span{outline:2px solid var(--ink);outline-offset:4px}
+
+/* 속지 */
+.e-slip{position:relative;z-index:1;display:flex;flex-direction:column;margin:14px 12px calc(-16px - var(--tear));min-height:calc(100svh + 2px - var(--lip));padding:44px 24px 44px;background:#fff var(--fibres,none) 0 0/260px 260px;box-shadow:0 0 1px rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.1),0 8px 26px rgba(0,0,0,.13)}
+.e-lead{font-size:30px}
+.e-name{position:relative;display:block;margin:auto 0;padding:26px 0 30px;text-align:center}
+.bongtu .e-me:focus,.bongtu .e-name:focus,.bongtu .e-say:focus,.bongtu .e-said:focus{outline:0}
+.bongtu .e-name{line-height:.94;letter-spacing:-.02em}
+.e-name b{display:block;font-weight:400;-webkit-background-clip:text;background-clip:text;color:transparent;background-color:var(--ink);text-wrap:balance}
+.e-name canvas{position:absolute;left:-24px;top:-8px;pointer-events:none}
+.e-proof{font-size:15px;line-height:1.68;color:#333;text-wrap:balance}
+.e-src{display:block;color:var(--sub)}
+.bongtu a{text-underline-offset:3px;text-decoration-thickness:1px}
+.e-crease{display:block;flex:none;height:44px;margin:auto -24px 0;background:linear-gradient(transparent,rgba(60,55,45,.022) 10px,rgba(60,55,45,.075) 21px,#fff 22px,rgba(60,55,45,.022) 24px,transparent 38px)}
+.e-tally{margin:0}
+.e-tally svg,.e-ps svg{display:block;max-width:100%}
+.e-pick{margin-top:auto;padding-top:20px}
+.e-pick p{font-weight:600;font-size:16px}
+.e-pick div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.e-pick button{height:60px;display:flex;align-items:center;justify-content:center;gap:9px;transition:opacity .2s}
+.bongtu .e-pick button{border:1.5px solid var(--ink);border-radius:2px;font-size:18px;font-weight:600}
+.e-pick button:active{background:#f3f3f1}
+.e-pick.done button:not(.mine){opacity:.28}
+.e-pick svg{width:25px;height:25px;fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round}
+.e-told{margin-top:auto;padding-top:20px;font-weight:600;font-size:16px}
+.e-result{margin-top:20px}
+.e-say{font-size:42px}
+.e-acts{display:grid;gap:10px;margin-top:18px}
+.e-hint+.e-acts{row-gap:18px} /* 쿠폰이 막 나왔을 때 찢긴 자리 위로 둘째 단추의 줄이 비치지 않을 만큼 */
+.e-status{font-size:14px;color:var(--sub);margin-top:8px}
+.e-status:empty{display:none}
+
+/* 쿠폰 */
+.e-coupon{position:relative;margin:20px -10px 0;height:236px;will-change:transform;transition:margin .45s ease-in-out}
+.e-coupon.cut{margin-top:-64px}.e-coupon:has(.e-used) .e-draw{opacity:.16}
+.e-coupon .e-edge{filter:drop-shadow(0 0 .5px rgba(0,0,0,.55)) drop-shadow(0 3px 5px rgba(0,0,0,.09))}
+.e-stub{position:absolute;left:0;right:0;top:108px;bottom:0;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.55),0 5px 11px rgba(0,0,0,.13);clip-path:inset(0 -20px -24px)}
+.e-stub:before{content:"";position:absolute;inset:-7px 10px 10px;border:1.5px solid var(--red);border-top:0}
+.e-stub .pen{position:absolute;left:24px;white-space:nowrap}
+.e-title{top:-2px;font-size:48px}
+.e-payer{top:52px;font-size:28px;z-index:1}
+.e-why{position:absolute;left:24px;right:24px;bottom:17px;font-size:13px;line-height:1.4;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.e-seal{position:absolute;left:100%;top:-9px;width:50px;height:50px;margin-left:-4px;rotate:9deg}
+.e-draw{position:absolute;right:20px;top:-4px;width:86px;height:92px;overflow:visible}
+.e-used{position:absolute;right:12px;top:20px;width:106px;height:46px;rotate:-11deg;z-index:1}
+.e-menu{position:absolute;left:0;right:0;top:0;height:106px;border:0;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;z-index:6}
+.e-menu label{position:absolute;top:34px;height:42px;cursor:pointer}
+.e-menu span{position:absolute;inset:4px;color:transparent}
+.e-hint{margin-top:14px;font-size:14px;line-height:1.55;color:var(--sub);text-wrap:balance}
+
+/* 추신과 마무리 */
+.e-ps{margin-top:46px}
+.e-ps>.pen{font-size:30px;text-wrap:balance}
+.e-ps ul{list-style:none;margin-top:14px;border-top:1px solid #d8d8d4}
+.e-ps li{display:grid;grid-template-columns:1fr auto 48px;gap:12px;align-items:center;min-height:56px;border-bottom:1px solid #d8d8d4;padding:6px 0 4px}
+.e-ps li .pen{font-size:36px;line-height:1;overflow-wrap:anywhere}
+.e-ps li .pen.long{font-size:26px}
+.e-ps li span{font-size:14px;color:var(--sub);text-align:right}
+.e-ps small{display:block;margin-top:8px;font-size:13px;color:var(--sub)}
+.e-slip :is(a,button){scroll-margin-bottom:calc(var(--show) + 14px)} /* 뜯긴 봉투 뒤로 초점이 숨지 않게 */
+.e-end{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:26px}
+
+/* 뜯은 뒤의 자리 */
+.bongtu.open{height:auto;min-height:100svh}
+.open .e-back{--deep:100svh;inset:auto;position:sticky;bottom:0;height:var(--deep);margin:calc(var(--show) - 16px - var(--deep)) 0 calc(-1*(var(--tear) + var(--show)))}
+/* 읽는 동안에는 --lip 만큼만 보이고, 맨 끝까지 내리면 --show 만큼 다 보인다 */
+.open .e-rail{position:sticky;inset:auto;bottom:calc(var(--lip) - var(--show));height:calc(var(--tear) + var(--show));overflow:hidden;pointer-events:none}
+.open.moving .e-rail{overflow:visible}
+.open .e-front{height:var(--front,100svh)}
+.open:not(.moving) :is(.e-note,.e-ask){visibility:hidden}
+.open:not(.moving) .e-rail:after{content:"";position:absolute;inset:0;clip-path:inset(3px 0 0);box-shadow:inset 0 -12px 12px -12px rgba(50,46,38,.36)}
+.closing .e-back{position:fixed}
+
+/* 낮은 화면 */
+@container front (max-height:719px) and (max-width:700px){
+  .e-face{padding-top:calc(var(--tear) + 13px);padding-bottom:calc(5px + env(safe-area-inset-bottom,0px))}
+  .e-who{margin-top:9px}.e-who .pen{font-size:40px}
+  .e-stamp{width:68px;height:82px}.e-mark{right:42px;width:114px;height:50px}
+  .e-note{font-size:23px;margin-top:10px}
+  .e-note br:first-of-type{display:none}
+  .e-to{font-size:21px}
+  .e-btn{min-height:48px}
+  .e-panel{margin-top:10px}.e-rule{margin-top:7px;font-size:13px;line-height:1.45}
+  .bongtu .e-also .e-link{font-size:13px;min-height:38px}
+  .e-foot{margin-top:0}.e-rule+.e-btn{margin:10px 0 7px}
+  .e-me{height:44px;font-size:40px}.e-field{margin-top:7px;font-size:12px}
+  .e-bets{margin-bottom:4px}
+  .e-said{font-size:15px;max-height:6.4em}
+}
+@container front (max-width:379px){
+  .e-mark{right:46px;width:110px;height:48px}
+  .e-foot{gap:10px}.e-foot .e-post{gap:4px}.e-foot .e-post span{width:24px;height:30px;font-size:27px}
+}
+@container front (max-width:339px){.e-mark,.e-foot .e-post{display:none}}
+@media (max-height:719px) and (max-width:799px){
+  .bongtu{--lip:70px;--show:101px}
+  .e-slip{padding-top:26px}.e-lead{font-size:27px}.e-name{padding:18px 0 22px}.e-name canvas{top:-16px}
+  .e-proof{font-size:14.5px;line-height:1.6}.e-crease{height:30px;background-position:0 -6px}
+  .e-pick{padding-top:12px}.e-pick button{height:52px}.e-told{padding-top:12px}
+  .e-told{font-size:15px}.e-result{margin-top:12px}.e-say{font-size:36px}.e-say.two{font-size:min(27px,7.1vw)}.e-say br{display:none}.e-acts{margin-top:12px}
+  .e-coupon{margin-top:12px}
+}
+
+/* 넓은 화면: 진짜 봉투만 한 크기로 흰 책상 위에 둔다 */
+@media (min-width:800px){
+  .bongtu{--tear:62px;--lip:96px;--show:154px;--pad:34px;--tall:592px;max-width:780px;margin:clamp(20px,calc((100svh - var(--env-top,0px) - 592px)/2),120px) auto}
+  .e-face{padding-bottom:20px}
+  .e-front,.e-back,.open .e-front:before{box-shadow:0 0 1px rgba(0,0,0,.4),0 2px 4px rgba(0,0,0,.09),0 14px 34px rgba(0,0,0,.13)}
+  .e-post span{width:30px;height:37px;font-size:33px}
+  .e-who{font-size:17px;margin-top:18px}.e-who .pen{font-size:56px}
+  .e-stamp{width:104px;height:126px}.e-mark{right:72px;top:8px;width:170px;height:75px}
+  .e-note{position:absolute;right:34px;bottom:96px;max-width:270px;font-size:30px}
+  .e-ask{max-width:420px}.e-to{font-size:26px}
+  .e-slip{width:620px;margin:28px auto calc(-16px - var(--tear));min-height:calc(100svh - 12px - var(--lip));padding:52px 54px}
+  .e-name canvas{left:-54px}.e-crease{margin-left:-54px;margin-right:-54px}
+  .e-acts{grid-template-columns:1fr 1fr}
+  .open .e-back{--deep:calc(var(--tear) + var(--show));bottom:calc(var(--lip) - var(--show))}
+  .closing .e-back{position:absolute}
+  .open .e-front{box-shadow:none}
+  .e-coupon{margin-left:0;margin-right:0}
+  .e-pick button:hover,.e-ais button:hover{background:#f6f6f4}
+}
+@media (prefers-reduced-motion:reduce){.bongtu *{animation:none!important;transition:none!important}}

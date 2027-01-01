@@ -1,0 +1,83 @@
+name: 사이트 올리기
+
+# 코드를 올릴 때마다, 그리고 월요일 새벽 일요일 측정이 끝난 뒤에 봉투를 뜯고 사이트를 새로 만든다.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '20 19 * * 0' # 월요일 04:20 KST
+    # 측정이 늦게 끝나거나 API가 잠깐 안 된 날을 위해 두 번 더 본다. 이미 뜯었으면 사이트만 다시 만든다.
+    - cron: '20 0 * * 1' # 09:20
+    - cron: '20 5 * * 1' # 14:20
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# 뜯기는 봉하기와 같은 묶음이라 봉하는 중에 뜯는 일이 없다.
+# 코드만 올린 것은 따로 둔다. 한 묶음에서는 하나만 기다릴 수 있어, 기다리던 봉인이 밀려나면 다시 봉할 수 없다.
+concurrency:
+  group: ${{ github.event_name == 'push' && 'push' || 'data' }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+      - run: npm ci
+      # 답 원문은 여기(Actions 캐시)에만 있다. 저장소와 사이트에는 들어가지 않는다.
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: genrank-${{ github.run_id }}
+          restore-keys: genrank-
+      - run: npm test
+      - name: 봉투 뜯기
+        id: open
+        if: github.event_name != 'push'
+        # API가 안 되는 날에도 사이트는 받아 둔 답으로 만든다. 못 뜯은 봉투는 다음에 뜯는다.
+        continue-on-error: true
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+          SEAL_KEY: ${{ secrets.SEAL_KEY }}
+        run: node src/open.mjs
+      - name: 뜯은 기록 남기기
+        if: github.event_name != 'push'
+        run: |
+          # 측정은 끝났는데 답이 하나도 오지 않은 주는 적지 않는다. 적어 두면 다시 뜯지 못한다.
+          grep -ls '^ "answers": 0,' opened/*.json | xargs -r rm || true
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all opened 2>/dev/null || true
+          git diff --cached --quiet && { echo '새로 뜯은 봉투가 없습니다.'; exit 0; }
+          git commit -m "개봉: $(git diff --cached --name-only | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | sort -u | xargs)"
+          git pull --rebase && git push
+      - name: 사이트 만들기
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+          GOOGLE_VERIFY: ${{ vars.GOOGLE_VERIFY }}
+          NAVER_VERIFY: ${{ vars.NAVER_VERIFY }}
+        run: node src/build.mjs
+      - name: 올릴 것 살피기
+        # 답 원문이나 열쇠가 섞였으면 올리지 않는다.
+        env:
+          BONGTU_DIST: dist
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+          SEAL_KEY: ${{ secrets.SEAL_KEY }}
+        run: node --test checks/build.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - uses: actions/deploy-pages@v4
+        id: pages
+      - name: 못 뜯은 것 알리기
+        if: steps.open.outcome == 'failure'
+        run: echo '::warning::이번 주 봉투를 뜯지 못했습니다. 위의 기록을 보고 손으로 다시 돌려 주세요.'
