@@ -1,0 +1,15 @@
+{
+  "name": "bongtu",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "뻔한 봉투: 친구가 자기 AI에게 물어보기 전에, AI가 맨 먼저 댈 이름을 적어 둔 봉투",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "seal": "node --env-file-if-exists=.env.local src/seal.mjs",
+    "open": "node --env-file-if-exists=.env.local src/open.mjs",
+    "build": "node --env-file-if-exists=.env.local src/build.mjs"
+  }
+}

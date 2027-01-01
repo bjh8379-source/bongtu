@@ -1,0 +1,53 @@
+name: 봉인
+
+# 토요일 밤, 다음 측정이 시작되기 전에 봉투를 봉해 지문을 공개한다.
+# 봉한 시각을 만든 사람이 고칠 수 없도록 GitHub 서버에서 봉하고 릴리스로도 남긴다.
+on:
+  schedule:
+    - cron: '0 11 * * 6' # 토요일 20:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: { group: data, cancel-in-progress: false }
+
+jobs:
+  seal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: genrank-${{ github.run_id }}
+          restore-keys: genrank-
+      - run: node --test
+      - name: 봉하기
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+          SEAL_KEY: ${{ secrets.SEAL_KEY }}
+        # 뺀 까닭에는 이름이 들어갈 수 있어 공개 로그에는 첫 줄만 남긴다.
+        run: node src/seal.mjs > seal.log && head -1 seal.log && rm seal.log
+      - name: 공개하기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add seals
+          git diff --cached --quiet && { echo '새로 봉한 것이 없습니다.'; exit 0; }
+          OPENS=$(ls seals/*.json | tail -1 | xargs basename | cut -d. -f1)
+          git commit -m "봉인: $OPENS 에 열 봉투"
+          git pull --rebase && git push
+          node -e '
+            const s = JSON.parse(require("fs").readFileSync(`seals/${process.argv[1]}.json`, "utf8"))
+            console.log(`${s.opens} 측정 답으로 뜯을 봉투 ${s.envelopes.length}통의 지문입니다. 측정이 시작되기 전에 올렸습니다.\n\n전체 지문 \`${s.all}\`\n\n\`\`\``)
+            for (const e of s.envelopes) console.log(`${e.sha256}  ${e.question}`)
+            console.log("```\n\n출처: GenRank.com")
+          ' "$OPENS" > note.md
+          gh release create "seal-$OPENS" "seals/$OPENS.json" "seals/$OPENS.sealed" --title "$OPENS 봉투" --notes-file note.md
+          gh workflow run deploy.yml || true

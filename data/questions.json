@@ -1,0 +1,157 @@
+{
+  "설명": "매주 살펴볼 질문. 답이 기준에 맞는 질문만 봉투가 된다. skip 은 기준에 맞아도 봉투로 만들지 않는 질문과 그 까닭.",
+  "groups": {
+    "선물": [
+      "plants-best-general-2",
+      "shopping-best-general"
+    ],
+    "여행": [
+      "travel-countries-best-general",
+      "travel-countries-best-general-2",
+      "travel-countries-best-general-4",
+      "travel-mountains-best-general-2",
+      "cities-live-ko",
+      "museums-world-ko",
+      "cultural-best-general-8",
+      "entertainment-best-general-10",
+      "entertainment-best-general-12"
+    ],
+    "볼 것": [
+      "comedy-tv-series-ever-made-ko",
+      "korean-movies-internationally-acclaimed-ko",
+      "tv-talk-best-general-2",
+      "orgs-media-best-general-2"
+    ],
+    "읽을 것": [
+      "science-fiction-novels-ever-written-ko",
+      "romance-novels-all-time-ko",
+      "books-selfhelp-best-general-2",
+      "books-selfhelp-best-general-3",
+      "online-best-general-4"
+    ],
+    "들을 것": [
+      "greatest-classical-composers-all-time-ko",
+      "latin-musicians-popular-worldwide-ko",
+      "greatest-pop-artists-all-time-ko",
+      "greatest-rock-bands-all-time-ko",
+      "music-pop-best-general-3",
+      "music-trot-best-general",
+      "music-kpop-best-general-2",
+      "music-kpop-best-general-3",
+      "k-pop-groups-influential-globally-ko",
+      "podcasts-best-general-3",
+      "music-best-general",
+      "popular-k-pop-artists-ko"
+    ],
+    "사람": [
+      "entertainment-best-general",
+      "entertainment-best-general-2",
+      "creators-best-general",
+      "influential-content-creators-online-ko",
+      "influential-business-leaders-world-ko",
+      "greatest-athletes-all-time-ko",
+      "historical-best-general",
+      "pop-stars-influential-today-ko"
+    ],
+    "스포츠": [
+      "sports-clubs-valuable-world-ko",
+      "orgs-sports-best-general-2",
+      "sports-best-general-5"
+    ],
+    "게임": [
+      "gaming-esports-best-general-2",
+      "gaming-pc-best-general",
+      "vr-games-available-ko",
+      "vr-games-beginners-ko",
+      "indie-games-casual-players-ko",
+      "successful-esports-teams-ko"
+    ],
+    "앱": [
+      "messaging-apps-privacy-conscious-users-ko",
+      "creative-drawing-best-general",
+      "creative-graphics-best-general",
+      "graphic-design-software-beginners-ko",
+      "creative-videoediting-best-general-2",
+      "video-editing-software-offers-value-money-ko",
+      "ai-voice-generation-tools-ko",
+      "ai-assistants-best-general-2",
+      "3d-modeling-animation-tools-ko",
+      "3d-software-game-development-ko",
+      "code-editors-ides-ko",
+      "ecommerce-best-general-2",
+      "ecommerce-platforms-best-general",
+      "entertainment-videostreaming-best-general-3",
+      "navigation-apps-avoiding-traffic-while-driving-ko",
+      "free-navigation-apps-reliable-ko",
+      "lifestyle-navigation-best-general",
+      "language-learning-apps-ko",
+      "social-networks-best-general",
+      "video-streaming-apps-ko",
+      "cloud-storage-file-sharing-services-ko",
+      "extensions-best-general-2",
+      "web-browsers-ko"
+    ],
+    "말과 공부": [
+      "philosophy-best-general",
+      "languages-best-general-2",
+      "learning-choose-general",
+      "psychology-best-general-2",
+      "orgs-education-best-general-2",
+      "orgs-government-best-general",
+      "management-frameworks-widely-used-ko"
+    ],
+    "세상": [
+      "orgs-communities-best-general",
+      "awards-best-general",
+      "valuable-brands-world-ko"
+    ],
+    "동물": [
+      "cat-breeds-affectionate-ko",
+      "cat-breeds-families-ko",
+      "dogs-best-general-3"
+    ]
+  },
+  "skip": {
+    "투자 권유로 읽힐 수 있음": [
+      "cryptocurrencies-long-term-holding-ko",
+      "digital-crypto-best-general",
+      "digital-crypto-best-general-2",
+      "popular-meme-coins-ko",
+      "valuable-digital-assets-ko",
+      "virtual-assets-promising-ko",
+      "nft-marketplaces-ko",
+      "nft-projects-influential-ko",
+      "valuable-nft-collections-ko"
+    ],
+    "종교": [
+      "influential-figures-human-history-ko"
+    ],
+    "건강": [
+      "fitness-apps-home-workouts-ko"
+    ],
+    "회사 일에만 쓰는 프로그램": [
+      "business-intelligence-bi-tools-ko",
+      "free-open-source-databases-ko",
+      "marketing-sales-software-platforms-ko",
+      "no-code-low-code-platforms-ko",
+      "office-suites-document-tools-ko",
+      "productivity-esign-best-general",
+      "ui-ux-design-tools-ko",
+      "vpns-streaming-ko",
+      "web-browsers-developers-ko"
+    ],
+    "답 첫머리와 GenRank.com 순위가 자주 어긋남": [
+      "universities-world-ko",
+      "horses-best-general"
+    ],
+    "응원하는 팀을 두고 다툼이 나기 쉬움": [
+      "orgs-sports-best-general"
+    ],
+    "생물 돌봄 정보": [
+      "pets-best-general-2"
+    ],
+    "회사 순위를 묻는 질문": [
+      "orgs-media-best-general"
+    ]
+  }
+}
