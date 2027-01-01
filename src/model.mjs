@@ -29,6 +29,7 @@ function seldom(result, e, notnames) {
   return tally(result)
     .filter((t) => t.mentions >= 2 && t.mentions <= 4)
     .filter((t) => !notnames.has(t.name) && !spellingsOf(t.name).some((s) => own.includes(tight(s)) || q.includes(tight(s))))
+    .filter((t, i, all) => all.findIndex((u) => tight(spellingsOf(u.name)[0]) === tight(spellingsOf(t.name)[0])) === i)
     .map((t) => ({ name: t.name.replace(/\s*[(（][^)）]*[)）]\s*$/, ''), times: t.mentions, url: t.slug ? entityUrl(t.slug) : null }))
     .slice(0, 5)
 }
