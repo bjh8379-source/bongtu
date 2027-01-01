@@ -3,7 +3,8 @@
   "groups": {
     "선물": [
       "plants-best-general-2",
-      "shopping-best-general"
+      "shopping-best-general",
+      "products-best-general-2"
     ],
     "여행": [
       "travel-countries-best-general",
@@ -14,7 +15,10 @@
       "museums-world-ko",
       "cultural-best-general-8",
       "entertainment-best-general-10",
-      "entertainment-best-general-12"
+      "entertainment-best-general-12",
+      "travel-agencies-package-tours-ko",
+      "airlines-overall-ko",
+      "travel-airlines-best-general-3"
     ],
     "볼 것": [
       "comedy-tv-series-ever-made-ko",
@@ -89,7 +93,10 @@
       "video-streaming-apps-ko",
       "cloud-storage-file-sharing-services-ko",
       "extensions-best-general-2",
-      "web-browsers-ko"
+      "web-browsers-ko",
+      "lifestyle-navigation-best-general-3",
+      "video-editing-software-beginners-ko",
+      "free-code-editors-developers-ko"
     ],
     "말과 공부": [
       "philosophy-best-general",
@@ -109,6 +116,39 @@
       "cat-breeds-affectionate-ko",
       "cat-breeds-families-ko",
       "dogs-best-general-3"
+    ],
+    "물건": [
+      "food-water-best-general",
+      "instant-noodles-ready-meals-ko",
+      "furniture-brands-offer-value-money-ko",
+      "home-appliance-brands-reliable-ko",
+      "home-water-purifiers-best-general",
+      "home-air-best-heating",
+      "electronics-peripherals-best-general-3",
+      "electronics-cameras-best-general",
+      "beauty-oral-best-electric-toothbrush",
+      "musical-instrument-brands-trusted-ko",
+      "music-best-general-6",
+      "sports-racquet-best-general-4",
+      "vehicles-accessories-best-general",
+      "vehicles-best-general-3",
+      "vehicles-best-general",
+      "baby-nursery-best-baby-crib",
+      "diaper-brands-overall-ko",
+      "baby-carriers-best-general-3",
+      "baby-food-best-general"
+    ],
+    "가게와 서비스": [
+      "food-delivery-services-ko",
+      "ecommerce-secondhand-best-general-2",
+      "golf-academies-screen-golf-brands-ko",
+      "fitness-climbing-best-general-4",
+      "study-cafes-best-general",
+      "workspaces-best-general",
+      "coworking-brands-remote-workers",
+      "car-rental-companies-long-term-rentals-ko",
+      "telecom-best-general-2",
+      "telecom-mobile-best-general-2"
     ]
   },
   "skip": {
@@ -138,7 +178,10 @@
       "productivity-esign-best-general",
       "ui-ux-design-tools-ko",
       "vpns-streaming-ko",
-      "web-browsers-developers-ko"
+      "web-browsers-developers-ko",
+      "development-best-general",
+      "iam-solutions-large-enterprises-ko",
+      "team-communication-tools-ko"
     ],
     "답 첫머리와 GenRank.com 순위가 자주 어긋남": [
       "universities-world-ko",
@@ -152,6 +195,10 @@
     ],
     "회사 순위를 묻는 질문": [
       "orgs-media-best-general"
+    ],
+    "금융 상품": [
+      "financial-creditcards-best-general-2",
+      "financial-creditcards-best-general-7"
     ]
   }
 }
