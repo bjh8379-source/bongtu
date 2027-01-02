@@ -69,7 +69,7 @@ ${pen('네 AI도 이거부터 댔지?', SLIP.x + 6, SLIP.y + 6.4, 5.4)}<g id="in
 ${['실선은 오리고', '점선은 접어요.', '', '속지는 글씨가', '안으로 들어가게', '반 접어요.', '', '봉투는 글씨가', '밖으로 나오게 접고', '날개 셋에 풀칠해요.'].map((t, i) => label(t, 164, SLIP.y + 5 + i * 5.2, 3.3)).join('')}
 </svg>`
   return {
-    path, week, title: '종이로 접는 봉투',
+    path, week, og: 'og/print.png', title: '종이로 접는 봉투',
     desc: 'A4 한 장에 인쇄해서 오리고 접으면 봉투가 돼요. 겉에는 질문, 속에는 AI가 맨 먼저 댈 이름이 적혀 있어요.',
     head: `<link rel="stylesheet" href="${href('print.css')}">\n`,
     body: `<main id="main" class="page fold">

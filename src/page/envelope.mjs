@@ -11,20 +11,30 @@ import { esc } from './words.mjs'
 
 const MODULES = ['words', 'sound', 'ink', 'paper', 'strip', 'tear', 'stage', 'front', 'coupon', 'send']
 
-/** 보낼 봉투를 고르는 목록. 이름은 넣지 않는다. */
-export const sendList = (cards) => JSON.stringify(cards.map(({ slug, question, group }) => ({ slug, question, group })))
+// '보내기'가 먼저 꺼내 보일 질문. 친구끼리 물어볼 만한 것부터 나온다. 그 주에 봉투가 안 된 것은 저절로 빠진다.
+const EASY = ['music-kpop-best-general-3', 'orgs-communities-best-general', 'cat-breeds-affectionate-ko', 'ecommerce-best-general-2', 'entertainment-best-general-2', 'tv-talk-best-general-2', 'instant-noodles-ready-meals-ko', 'historical-best-general',
+  'cities-live-ko', 'greatest-athletes-all-time-ko', 'dogs-best-general-3', 'entertainment-best-general-10', 'psychology-best-general-2', 'social-networks-best-general', 'plants-best-general-2', 'food-water-best-general']
 
-export function envelope({ card, week, mode, href }) {
+/** 보낼 봉투를 고르는 목록. 이름은 넣지 않는다. */
+export const sendList = (cards) => JSON.stringify(cards.map(({ slug, question, group }) => ({ slug, question, group, ...(EASY.includes(slug) ? { easy: 1 } : {}) })))
+
+const LOST = '봉투를 뜯는 파일을 못 받았어요.'
+/** 봉투가 늦거나 못 왔을 때 화면에 말한다. 봉투가 준비되면 envelope.js 가 이 글을 치운다. */
+const guard = `<script>(() => { const p = document.querySelector('.e-fail'); const tell = (t) => { if (!('ready' in p.closest('.bongtu').dataset)) { p.firstChild.textContent = t; p.hidden = false } }
+setTimeout(tell, 5000, '봉투를 받는 중이에요. '); setTimeout(tell, 15000, '${LOST} '); window.noBongtu = () => tell('${LOST} '); if (window.bongtuGone) noBongtu() })()</script>`
+
+/** next 는 이 질문으로 봉해 둔 봉투를 뜯을 날, past 는 이번 답으로 이미 뜯은 기록(맞은 수와 답 수). 없으면 적지 않는다. */
+export function envelope({ card, week, mode, href, next, past }) {
   const at = (path) => esc(href(path))
   const { name, trials, mentions, url, said, seldom } = card
   const head = `<link rel="preload" href="${at('fonts/pen.woff2')}" as="font" type="font/woff2" crossorigin fetchpriority="low">
 <link rel="stylesheet" href="${at('envelope.css')}">
 ${MODULES.map((m) => `<link rel="modulepreload" href="${at(`envelope-${m}.js`)}">`).join('\n')}
-<script type="module" src="${at('envelope.js')}"></script>`
+<script type="module" src="${at('envelope.js')}" onerror="window.bongtuGone = 1; window.noBongtu?.()"></script>`
 
   const H = mode === 'friend' ? 'h1' : 'p'
   const five = (words) => [...words].map((c) => `<span aria-hidden="true"><i>${c}</i></span>`).join('')
-  const body = `<section class="bongtu bongtu-${mode}" id="envelope" aria-label="봉투" data-slug="${esc(card.slug)}" data-group="${esc(card.group)}" data-week="${esc(week)}" data-b="${at('b/')}" data-q="${at('q/')}" data-list="${at('envelopes.json')}">
+  const body = `<section class="bongtu bongtu-${mode}" id="envelope" aria-label="봉투" data-slug="${esc(card.slug)}" data-group="${esc(card.group)}" data-week="${esc(week)}" data-b="${at('b/')}" data-q="${at('q/')}" data-opened="${at('opened/')}" data-ics="${at('next.ics')}"${next ? ` data-next="${next}"` : ''}${past ? ` data-past="${past.hits.filter(Boolean).length}/${past.hits.length}"` : ''} data-list="${at('envelopes.json')}">
 <article class="e-slip" aria-label="속지" hidden></article>
 <div class="e-back" aria-hidden="true"></div>
 <div class="e-rail"><div class="e-front">
@@ -44,9 +54,10 @@ ${MODULES.map((m) => `<link rel="modulepreload" href="${at(`envelope-${m}.js`)}"
     <div class="e-panel">
       <button type="button" class="e-btn e-copy">질문 복사하기</button>
       <p class="e-rule">새 대화에서 이 문장 그대로 물어보고, 맨${'\u00a0'}먼저 나온 이름 하나만 봐요.</p>
-      <div class="e-also"><button type="button" class="e-link e-cant">지금 못 물어보면, 지난 일요일 답으로</button><a class="e-link e-pass" href="${at(`b/${card.slug}/`)}#send" hidden>친구한테 보내기</a></div>
+      <div class="e-also"><button type="button" class="e-link e-cant">못 물어보면 지난 일요일 답 보기</button><a class="e-link e-pass" href="${at(`b/${card.slug}/`)}#send" hidden>친구한테 보내기</a></div>
     </div>
   </div>
+  <p class="e-fail" role="status" hidden><span></span><button type="button" class="e-link" onclick="location.reload()">다시 받기</button></p>
   <div class="e-foot">
     <button type="button" class="e-link e-open">물어봤으면 뜯기</button>
     <button type="button" class="e-link e-mute">소리 끄기</button>
@@ -58,6 +69,7 @@ ${MODULES.map((m) => `<link rel="modulepreload" href="${at(`envelope-${m}.js`)}"
 </div></div>
 <p class="e-sr" role="status"></p>
 <script type="text/plain" id="inside">${hide({ name, trials, mentions, url, said, seldom }, card.slug)}</script>
-</section>`
+</section>
+${guard}`
   return { head, body }
 }

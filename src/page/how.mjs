@@ -13,7 +13,7 @@ export function howPage({ week, facts, opened, waiting }) {
   const one = sample?.envelopes[0]
   const early = sample && Number(kst(sample.sealedAt).slice(11, 13)) < 18 // 손으로 미리 돌려 봉한 것
   return {
-    path, week, title: '어떻게 알아요?',
+    path, week, og: 'og/how.png', title: '어떻게 알아요?',
     desc: 'AI가 맨 먼저 댈 이름을 어떻게 아는지, 맞았는지 빗나갔는지 어떻게 가리는지, 정말 미리 적었는지 확인하는 법까지 적어 뒀어요. 자료는 GenRank.com에서 왔어요.',
     body: `<main id="main" class="page how">
 <h1>어떻게 알아요?</h1>

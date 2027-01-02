@@ -1,5 +1,5 @@
 // 일요일마다 뜯은 봉투(/opened/). 맞은 것과 빗나간 것을 같은 크기로 쌓는다.
-import { AIS, aiOf } from '../model.mjs'
+import { AIS, aiOf, questionUrl } from '../model.mjs'
 import { spoken } from '../tidy.mjs'
 import { markedSlip, tornEnvelope } from './parts.mjs'
 import { absolute, crumbs, hrefFrom, NAME, REPO } from './shell.mjs'
@@ -41,7 +41,7 @@ ${[...groups].map(([group, list]) => `<section class="heap-of" id="${nameSlug(gr
     key: e.slug, id: e.slug, size: e.said.some((s) => !s.hit) ? 'missed' : '',
     slip: markedSlip(e.name, e.said.map((s) => s.hit)),
     front: `<details><summary class="pen">${esc(e.question)}</summary><div class="in"><p>${esc(saidLine(e))}</p>` +
-      `<p class="more">${made.has(e.slug) ? `<a href="${href(`q/${e.slug}/`)}">여섯 곳이 한 말</a> ` : ''}<a href="${href(`opened/${rec.opens}/${e.no}.txt`)}" data-sum="${e.sha256}">지문 재 보기</a></p></div></details>`,
+      `<p class="more">${made.has(e.slug) ? `<a href="${href(`q/${e.slug}/`)}">여섯 곳이 한 말</a> ` : ''}<a href="${href(`opened/${rec.opens}/${e.no}.txt`)}" data-sum="${e.sha256}">지문 재 보기</a> <a href="${questionUrl(e.slug)}" rel="noopener">GenRank.com에서 이 질문 보기</a></p></div></details>`,
   })).join('\n')}</div></section>`).join('\n')}`
 }
 

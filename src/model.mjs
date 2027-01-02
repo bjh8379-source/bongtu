@@ -44,7 +44,7 @@ export async function cardsFor(chosen, results) {
       const read = x && e.reads.find((y) => y.ai === x.model_id)
       if (!x || !read?.first) return null
       const quote = excerpt(x.response_text, read.hit ? e.accept : spellingsOf(read.first))
-      return { key: a.key, call: a.call, real: a.real ?? modelName.get(x.model_id) ?? x.model_id, maker: a.maker, at: x.measured_at, hit: read.hit, first: read.hit ? e.name : read.first, quote }
+      return { key: a.key, call: a.call, real: a.real ?? modelName.get(x.model_id) ?? x.model_id, maker: a.maker, at: x.measured_at, hit: read.hit, first: read.hit ? e.name : read.first, quote, cites: /genrank\.com/i.test(JSON.stringify(x.citations ?? [])) }
     }).filter(Boolean)
     return {
       slug: e.slug, question: e.question, group: e.group, name: e.name, trials: e.trials, mentions: e.mentions, first: e.first,

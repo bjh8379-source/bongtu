@@ -52,7 +52,7 @@ test('친구가 받는 쪽에서만 제목이 h1 이다', () => {
 
 test('주소는 모두 href 를 거치고, 부르는 파일은 모두 있다', async () => {
   const { head, body } = envelope({ card: CARDS[0], week: WEEK, mode: 'friend', href })
-  const urls = [...(head + body).matchAll(/(?:href|src|data-b|data-q|data-list)="([^"]*)"/g)].map((m) => m[1])
+  const urls = [...(head + body).matchAll(/(?:href|src|data-b|data-q|data-opened|data-ics|data-list)="([^"]*)"/g)].map((m) => m[1])
   for (const u of urls) assert.ok(u.startsWith('../../'), u)
   for (const u of urls.filter((v) => /envelope[\w-]*\.(js|css)$/.test(v))) await stat(new URL(u.replace('../../', ''), site))
   // 미리 받는 모듈 목록이 실제로 부르는 것과 같은지
@@ -64,7 +64,7 @@ test('주소는 모두 href 를 거치고, 부르는 파일은 모두 있다', a
 
 test('보낼 질문 목록에는 이름이 없다', () => {
   const list = sendList(CARDS)
-  assert.deepEqual(Object.keys(JSON.parse(list)[0]), ['slug', 'question', 'group'])
+  assert.deepEqual(JSON.parse(list).map((c) => Object.keys(c).join()), ['slug,question,group,easy', 'slug,question,group', 'slug,question,group,easy'])
   for (const c of CARDS) assert.ok(!list.includes(c.name))
 })
 
@@ -75,7 +75,7 @@ test('수와 조사를 소리 내어 읽는 대로 적는다', () => {
   assert.equal(josa('SWOT', '은', '는'), 'SWOT는')
   assert.equal(josa('H.O.T.', '을', '를'), 'H.O.T.를')
   assert.equal(josa('크롬', '이라고', '라고'), '크롬이라고')
-  assert.equal(proof(CARDS[0], WEEK).replaceAll('\u00a0', ' '), '12월 27일까지 4주 동안 AI 여섯 곳에 스물네 번 물었고, 스물네 번 중 스물한 번 이 이름이 나왔어요.')
+  assert.equal(proof(CARDS[0], WEEK).replaceAll('\u00a0', ' '), 'GenRank.com이 12월 27일까지 4주 동안 AI 여섯 곳에 스물네 번 물었고, 스물네 번 중 스물한 번 이 이름이 나왔어요.')
   assert.match(proof({ trials: 24, mentions: 24 }, WEEK), /다 이 이름이 나왔어요/)
   assert.equal(koreanDay('2026-12-27T20:10:00Z'), '12월 28일')
   assert.equal(postscript('금전수', '선물'), '추신. 다들 금전수를 고를 테니 안 겹칠 이름도 적어 둘게.')

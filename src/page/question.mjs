@@ -16,7 +16,7 @@ function quote(s, i) {
     ? `<blockquote><p>${esc(s.quote.before)}${name(s.quote.name)}${esc(s.quote.after)}</p></blockquote>`
     : `<p class="told">${s.quote ? '표를 그려 답했어요. 표에서' : '이 답에서'} 맨 먼저 나온 이름은 ${name(s.first)}${tail(s.first, '이에요', '예요')}.</p>`
   const real = s.real && s.real !== s.call ? ` <span>${esc(s.real)}</span>` : ''
-  return `<li><p class="who">${esc(s.call)}${real}${s.hit || !s.first ? '' : ' <span>다른 이름부터 댔어요</span>'}</p>${said}</li>`
+  return `<li><p class="who">${esc(s.call)}${real}${s.hit || !s.first ? '' : ' <span>다른 이름부터 댔어요</span>'}</p>${said}${s.cites ? '<p class="small">참고한 자료에 GenRank.com을 달아 둔 답이에요.</p>' : ''}</li>`
 }
 
 /** 몇 곳이 봉투 속 이름부터 댔는지 한 문장으로 */
@@ -60,7 +60,7 @@ ${card.runnerUp ? `<p>4주 동안 그다음으로 많이 나온 이름은 ${esc(
 ${showsSeldom(card) ? `
 <section>
 <h2>${count(card.trials)} 번 중 몇 번만 나온 이름</h2>
-<p class="small">${card.group === '선물' ? '남들과 안 겹치고 싶을 때 봐요.' : 'AI가 어쩌다 한 번씩 댄 이름이에요.'} 한 획이 한 번이에요.</p>
+<p class="small">${card.group === '선물' ? '남들과 안 겹치고 싶을 때 봐요.' : 'AI가 어쩌다 한 번씩 댄 이름이에요.'} 한 획이 한 번이에요.${card.seldom.some((s) => s.url) ? ' 이름을 누르면 GenRank.com의 그 이름 페이지로 가요.' : ''}</p>
 <ul class="seldom">${card.seldom.map((s) => `<li>${s.url ? `<a class="pen" href="${s.url}" rel="noopener">${esc(s.name)}</a>` : `<span class="pen">${esc(s.name)}</span>`}<span class="times" role="img" aria-label="${count(s.times)} 번">${jeong(s.times)}</span></li>`).join('')}</ul>
 </section>
 ` : ''}${history.length ? `

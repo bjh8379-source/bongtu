@@ -49,10 +49,11 @@ export function muteButton() {
   label()
 }
 const plainPanel = panel.innerHTML
+export const five = (word) => root.querySelectorAll('.e-foot .e-post i').forEach((i, k) => { i.textContent = word[k] })
 /** 왼쪽 아래의 작은 단추와 빨간 칸 다섯 개. 큰 단추와 짝이라, 뜯을 차례가 되면 둘이 자리를 바꾼다. */
-function corner(kind, text, five) {
+function corner(kind, text, word) {
   Object.assign($('.e-foot .e-link'), { className: `e-link ${kind}`, textContent: text })
-  root.querySelectorAll('.e-foot .e-post i').forEach((i, k) => { i.textContent = five[k] })
+  five(word)
 }
 function askPanel() {
   asked = null
@@ -60,7 +61,7 @@ function askPanel() {
   corner('e-open', '물어봤으면 뜯기', '아직뜯지마')
   $('.e-pass').hidden = Boolean(who) // 받은 봉투가 아니면 뜯지 않고 바로 보낼 수도 있다
   // 옛 봉투거나 새 답이 밀렸으면 '지난 일요일'이 맞지 않는다
-  if (Date.now() - Date.parse(week) > 8 * 864e5) $('.e-cant').textContent = `지금 못 물어보면, ${words.monthDay(week)} 답으로`
+  if (Date.now() - Date.parse(week) > 8 * 864e5) $('.e-cant').textContent = `못 물어보면 ${words.monthDay(week)} 답 보기`
   $('.e-cant').onclick = pickAi
 }
 
@@ -71,7 +72,7 @@ export async function copyQuestion() {
   main.className = 'e-btn e-copy'
   if (!(await copy(card.question))) { main.textContent = '복사가 안 됐어요. 질문을 길게 눌러 줘요'; return }
   main.textContent = '복사했어요. AI한테 물어보고 와요'
-  root.querySelectorAll('.e-foot .e-post i').forEach((i, k) => { i.textContent = '물어보고와'[k] })
+  five('물어보고와')
   say('복사했어요. AI한테 물어보고 와요.')
   // 다녀오면 큰 단추가 뜯기로 바뀌어 있다. 바로 바꾸면 두 번 누른 손가락이 봉투를 뜯어 버린다.
   swap = setTimeout(() => {
@@ -101,7 +102,7 @@ function showAnswer(a) {
   const q = a.quote
   const text = !q ? `${mark(a.first)}부터 말했어요.` : q.table ? `표 맨 위에 ${mark(q.name)}${josa(q.name, '이라고', '라고').slice(q.name.length)} 적었어요.` : `“${esc(q.before)}${mark(q.name)}${esc(q.after)}”`
   panel.innerHTML = `<p class="e-said" tabindex="-1">${text}</p>
-<p class="e-rule">${esc(a.real)}, ${words.koreanDay(a.at)}에 한 답이에요.${a.maker ? ` ${esc(a.call)} 앱의 답은 이와 다를 수 있어요.` : ''}</p>
+<p class="e-rule">${esc(a.real)}, ${words.koreanDay(a.at)}에 한 답이에요.${a.maker ? ` ${esc(a.call)} 앱의 답은 이와 다를 수 있어요.` : ''} 출처: <a href="${esc(card.url)}" target="_blank" rel="noopener">GenRank.com</a></p>
 <button type="button" class="e-btn e-open">이제 뜯기</button>`
   corner('e-other', '다른 AI 고르기', '이제뜯어봐')
   fitQuestion()

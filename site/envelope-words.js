@@ -25,7 +25,7 @@ export const monthDay = (iso) => { const [, m, d] = iso.split('-').map(Number); 
 export const koreanDay = (at) => monthDay(new Date(Date.parse(at) + 9 * 3600e3).toISOString().slice(0, 10))
 
 export const proof = ({ trials, mentions }, week) =>
-  `${monthDay(week)}까지 4주 동안 AI 여섯 곳에 ${times(trials)}${nb}번 물었고, ${times(trials)}${nb}번 ` +
+  `GenRank.com이 ${monthDay(week)}까지 4주 동안 AI 여섯 곳에 ${times(trials)}${nb}번 물었고, ${times(trials)}${nb}번 ` +
   (mentions === trials ? '다 이 이름이 나왔어요.' : `중 ${times(mentions)}${nb}번 이 이름이 나왔어요.`)
 
 /** 거는 것. 안 걸면 인정을 받는다. choices 는 빗나갔을 때 이긴 사람이 동그라미 치는 것. */

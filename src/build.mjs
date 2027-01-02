@@ -92,7 +92,16 @@ function countFacts(chosen, cards, answers, looked) {
   const told = chosen.flatMap((e) => answers.get(e.slug).responses.filter((x) => x.status === 'ok'))
   // 답이 GenRank.com 을 참고한 자료로 달고 있는 것. 네이버의 두 기능은 한 집으로 센다.
   const citing = Map.groupBy(told.filter((x) => /genrank\.com/i.test(JSON.stringify(x.citations ?? []))), (x) => (x.model_id.includes('naver') ? '네이버' : ais.find((a) => a.key === aiOf(x.model_id).key)?.real ?? aiOf(x.model_id).call))
-  return { looked, made: chosen.length, ais, told: told.length, citing: [...citing].map(([who, list]) => [who, list.length]).sort((a, b) => b[1] - a[1]) }
+  const allSix = cards.filter((c) => c.said.length === AIS.length && c.said.every((s) => s.hit)).length
+  return { looked, made: chosen.length, allSix, ais, told: told.length, citing: [...citing].map(([who, list]) => [who, list.length]).sort((a, b) => b[1] - a[1]) }
+}
+
+/** '달력에 적어 두기'. 월요일 아침마다 지난 일요일 답으로 뜯은 봉투가 올라온다. */
+const calendar = (week) => {
+  const at = (ymd, time) => `${ymd.replaceAll('-', '')}T${time}Z`
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//bongtu//ko', 'BEGIN:VEVENT', 'UID:monday@bongtu', `DTSTAMP:${at(week, '000000')}`,
+    `DTSTART:${at(addDays(week, 8), '010000')}`, 'DURATION:PT10M', 'RRULE:FREQ=WEEKLY', `SUMMARY:${NAME} 맞춰 보는 날`, `URL:${absolute('opened/')}`, `DESCRIPTION:${absolute('opened/')}`,
+    'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n')
 }
 
 /** 측정은 끝났는데 답이 하나도 오지 않은 주는 아직 뜯지 않은 것으로 본다. 봉투 속 이름은 남기지 않는다. */
@@ -129,6 +138,11 @@ export async function makePages({ week, late = false, cache = CACHE, history }) 
   const groups = Map.groupBy(cards, (c) => c.group)
   const names = new Set(cards.map((c) => c.name))
   const past = (slug) => opened.flatMap((r) => r.envelopes.filter((e) => e.slug === slug && e.said.length).map((e) => ({ opens: r.opens, name: e.name, hits: e.said.map((s) => s.hit) })))
+  /** 봉투에 적어 줄 것: 같은 질문으로 봉해 둔 것을 뜯을 날, 그리고 이번 답이 나오기 전에 같은 이름으로 봉해 뒀던 결과 */
+  const around = (card, w) => ({
+    next: waiting.findLast((s) => s.opens > w && s.envelopes.some((e) => e.slug === card.slug))?.opens,
+    past: past(card.slug).find((p) => p.opens === w && p.name === card.name),
+  })
   /** 같은 상황에서 그다음에 꽂힌 세 통. 모자라면 다른 상황에서 채운다. */
   const beside = (card) => {
     const mine = groups.get(card.group) ?? []
@@ -136,10 +150,12 @@ export async function makePages({ week, late = false, cache = CACHE, history }) 
     return [...new Set([...mine.slice(i), ...mine.slice(0, i), ...cards])].filter((c) => c.slug !== card.slug).slice(0, 3)
   }
 
+  const facts = countFacts(now.chosen, cards, now.answers, slugs.length)
+  const front = cards.find((c) => c.first === c.said.length && c.mentions === c.trials) ?? cards[0]
   const pages = [
-    homePage({ card: cards.find((c) => c.first === c.said.length && c.mentions === c.trials) ?? cards[0], groups, week, opened, waiting, envelope }),
+    homePage({ card: front, groups, week, opened, waiting, envelope, facts, ...around(front, week) }),
     ...[...cards.map((card) => ({ card, week })), ...old].flatMap(({ card, week: w }) => [
-      friendPage({ card, week: w, envelope }),
+      friendPage({ card, week: w, envelope, ...around(card, w) }),
       questionPage({ card, week: w, beside: beside(card), history: past(card.slug), hasName: w === week && names.has(card.name), foldable: w === week, hasGroup: groups.has(card.group) }),
     ]),
     rackPage({ groups, week }),
@@ -147,7 +163,7 @@ export async function makePages({ week, late = false, cache = CACHE, history }) 
     ...namesOf(now.chosen, cards, now.answers, week).map(namePage),
     openedPage({ opened, waiting, week, made: here }),
     ...[...opened, ...waiting].map((r) => datePage(r, week, here)),
-    howPage({ week, facts: countFacts(now.chosen, cards, now.answers, slugs.length), opened, waiting }),
+    howPage({ week, facts, opened, waiting }),
     printPage({ cards, week }),
     lostPage({ week }),
   ]
@@ -157,6 +173,7 @@ export async function makePages({ week, late = false, cache = CACHE, history }) 
   for (const r of opened) files.set(`opened/${r.opens}.json`, JSON.stringify(r, null, 1))
   for (const s of waiting) files.set(`seals/${s.opens}.json`, JSON.stringify(s, null, 1))
   files.set('envelopes.json', sendList(cards))
+  files.set('next.ics', calendar(week))
   files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => !p.noindex).map((p) => `<url><loc>${esc(absolute(p.path))}</loc><lastmod>${p.week}</lastmod></url>`).join('\n')}\n</urlset>\n`)
   files.set('site.webmanifest', JSON.stringify({ name: NAME, short_name: NAME, lang: 'ko', start_url: './', display: 'minimal-ui', background_color: '#ffffff', theme_color: '#ffffff', icons: [192, 512].map((n) => ({ src: `icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })) }))
   files.set('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${absolute('sitemap.xml')}\n`)
@@ -182,6 +199,9 @@ export async function build({ out = join(root, 'dist'), quick = false, ...given 
       ...made.groups.map(([group, n]) => [`og/c/${nameSlug(group)}.png`, { kind: 'home', title: `${group} 봉투 ${letters(n)}`, group, week }]),
       ...made.waiting.map((s) => [`og/opened/${s.opens}.png`, { kind: 'home', title: `${day(s.opens)} 답으로 뜯을 봉투 ${letters(s.envelopes.length)}`, lead: '이름은 안에 적어서 봉했어', foot: '답이 나오면 뜯어서 맞춰 볼게', week }]),
       ['og/home.png', { kind: 'home', week }],
+      ['og/c.png', { kind: 'home', title: '무슨 얘기부터 꺼낼까', lead: `봉투 ${letters(made.groups.reduce((a, [, n]) => a + n, 0))} 중에 골라 봐`, foot: '이름은 안에 적어 놨어', week }],
+      ['og/how.png', { kind: 'home', title: '이름을 어떻게 미리 알았냐면', lead: '봉투 속에 적은 이름', foot: 'AI 여섯 곳이 4주 동안 한 답을 셌어', week }],
+      ['og/print.png', { kind: 'home', title: '오려서 접으면 진짜 봉투', lead: 'A4 한 장, 가위, 풀', foot: '마주 앉아서 건네는 봉투', week }],
       ['og/pile.png', { kind: 'pile', week }],
     ].map(async ([path, what]) => made.files.set(path, await ogImage(what))))
   }

@@ -10,14 +10,16 @@ const shortest = (cards) => cards.map((c) => c.question).reduce((a, b) => (b.len
 export const rack = (groups, href) => `<ul class="rack">${[...groups].map(([group, cards]) =>
   `<li class="mail" style="${lay(group).style}"><a href="${href(`c/${nameSlug(group)}/`)}"><b class="sr">${esc(group)}</b>${boxes(group)}<span class="many">${letters(cards.length)}</span><span class="pen peek">${esc(shortest(cards))}</span>${stamp(group, href)}</a></li>`).join('\n')}</ul>`
 
-const answers = (cards, href) => `<ul class="plain">${cards.map((c) => `<li><a href="${href(`q/${c.slug}/`)}">${esc(c.question)}</a></li>`).join('\n')}</ul>`
+const answers = (cards, href, more = () => '') => `<ul class="plain">${cards.map((c) => `<li><a href="${href(`q/${c.slug}/`)}">${esc(c.question)}</a>${more(c)}</li>`).join('\n')}</ul>`
+/** 원래 질문 쪽. 찾기 목록에 붙이면 아무 말에나 걸리므로 상황별 쪽에만 둔다. */
+const source = (c) => ` <a class="src" href="${c.url}" rel="noopener" aria-label="GenRank.com에서 ${esc(c.question)} 보기">GenRank.com</a>`
 
 export function rackPage({ groups, week }) {
   const path = 'c/'
   const href = hrefFrom(path)
   const all = [...groups.values()].flat()
   return {
-    path, week, title: '봉투 고르기',
+    path, week, og: 'og/c.png', title: '봉투 고르기',
     desc: `친구한테 보낼 봉투를 골라요. ${[...groups.keys()].join(', ')}. ${day(week)}까지의 답으로 만든 봉투 ${letters(all.length)}이 있어요.`,
     body: `<main id="main" class="page">
 <h1>봉투 고르기</h1>
@@ -51,8 +53,8 @@ export function groupPage({ group, cards, groups, week }) {
 <ul class="stack">${cards.map((c) => sealedEnvelope(c, href)).join('\n')}</ul>
 <section>
 <h2>뜯어 둔 봉투</h2>
-<p class="small">물어볼 것 없이 이름부터 보고 싶으면 여기서 봐요. ${day(week)}에 여섯 곳이 한 말도 같이 적어 뒀어요.</p>
-${answers(cards, href)}
+<p class="small">물어볼 것 없이 이름부터 보고 싶으면 여기서 봐요. ${day(week)}에 여섯 곳이 한 말도 같이 적어 뒀어요. 옆의 GenRank.com을 누르면 답 전부가 있는 원래 페이지로 가요.</p>
+${answers(cards, href, source)}
 </section>
 <p class="more">${near.map((g) => `<a href="${href(`c/${nameSlug(g)}/`)}">${esc(g)} 봉투</a> `).join('')}<a href="${href('c/')}">다른 봉투 고르기</a></p>
 </main>`,

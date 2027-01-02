@@ -69,6 +69,6 @@ test('인쇄용 봉투의 겉에는 질문만, 속지에는 이름과 근거가 
   const each = JSON.parse(body.match(/id="each">(.*?)<\/script>/s)[1])
   assert.ok(each.plants.front.includes('개업 선물로 좋은') && !each.plants.front.includes('금전수'))
   assert.ok(each.plants.inside.includes('금전수'))
-  assert.match(each.podcast.proof, /12월 27일까지 4주 동안 AI 여섯 곳에 .*스물한/)
+  assert.match(each.podcast.proof, /GenRank\.com이 12월 27일까지 4주 동안 AI 여섯 곳에 .*스물한/)
   assert.ok(body.includes('출처: GenRank.com'))
 })

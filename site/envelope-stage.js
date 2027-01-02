@@ -17,6 +17,8 @@ export const hash = new URLSearchParams(location.hash.slice(1))
 export const who = words.cleanName(hash.get('from'))
 export const bet = who ? words.betOf(hash.get('bet')) : 'none'
 export const card = { slug, group, question: $('.e-q').textContent }
+/** 돌려보내는 글에 붙이는 이 봉투의 주소. 보낸 사람 이름이 적힌 # 뒤는 뺀다. */
+export const here = location.origin + location.pathname
 /** 뜯을 때에야 이름을 푼다 */
 export const inside = () => Object.assign(card, card.name ? null : words.reveal($('#inside').textContent, slug))
 

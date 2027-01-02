@@ -45,3 +45,23 @@ document.addEventListener('click', async (e) => {
 const open = () => document.getElementById(location.hash.slice(1))?.querySelector('details')?.setAttribute('open', '')
 addEventListener('hashchange', open)
 open()
+
+// 첫 화면: 지난번에 뜯은 봉투가 그 뒤에 어떻게 됐는지. 질문은 저장해 둔 글이 아니라 이 쪽에 실린 것을 쓴다.
+const later = document.querySelector('#later')
+if (later) try {
+  const last = JSON.parse(localStorage['bongtu-last'])
+  const { opened, next, q } = JSON.parse(later.textContent)
+  const [question, hit, all, sealed] = Object.hasOwn(q, last.slug) ? q[last.slug] : []
+  const count = (n) => ['', '한', '두', '세', '네', '다섯', '여섯'][n] ?? n
+  const again = document.querySelector('#again'), mine = document.querySelector('#mine')
+  if (all && opened > last.week) {
+    const [, m, d] = opened.split('-').map(Number)
+    const told = hit === all ? `${count(all)} 곳이 다 봉투 속 이름부터 댔어요.` : hit ? `${count(all)} 곳 중 ${count(hit)} 곳이 봉투 속 이름부터 댔어요.` : `${count(all)} 곳이 다 다른 이름부터 댔어요.`
+    const a = Object.assign(document.createElement('a'), { href: `opened/#${last.slug}`, textContent: '맞춰 본 것 보기' })
+    again.append(`지난번에 뜯은 ‘${question}’ 봉투, ${m}월 ${d}일 답에서는 ${told} `, a)
+    again.hidden = false
+  } else if (sealed && mine && next > last.week) {
+    mine.textContent = `지난번에 뜯은 ‘${question}’도 이 안에 있어요.`
+    mine.hidden = false
+  }
+} catch { /* 뜯은 적이 없거나 저장이 막힌 브라우저 */ }

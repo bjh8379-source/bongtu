@@ -3,7 +3,7 @@ import * as words from './envelope-words.js'
 import { arrow, crayon, ring, slash, tally } from './envelope-ink.js'
 import { Sheet, clamp, mix } from './envelope-paper.js'
 import { buzz, sound } from './envelope-sound.js'
-import { $, bet, calm, card, css, esc, glide, grab, group, hash, inside, play, pull, ratio, roller, root, say, send, slug, soft, status, strip, wake, week, who } from './envelope-stage.js'
+import { $, bet, calm, card, css, esc, glide, grab, group, hash, here, inside, play, pull, ratio, roller, root, say, send, slug, soft, status, strip, wake, week, who } from './envelope-stage.js'
 import { asked, copyQuestion, fitQuestion, muteButton, pickAi, receive } from './envelope-front.js'
 import { coupon, couponUp, dropCoupon, missHtml, redoCoupon } from './envelope-coupon.js'
 import { another, pickAnother, writeCompose } from './envelope-send.js'
@@ -233,6 +233,7 @@ function pencil(kind, still) {
 async function mark(kind, button) {
   if (marked) return
   marked = kind
+  remember()
   sound.wake()
   const pick = $('.e-pick')
   if (pick) { pick.classList.add('done'); button?.classList.add('mine'); pick.inert = true }
@@ -250,7 +251,7 @@ async function mark(kind, button) {
   after.hidden = false
   $('.e-say').focus({ preventScroll: true })
   const tellButton = after.querySelector('[data-tell]')
-  if (tellButton) tellButton.onclick = async () => status(await send(`봉투 뜯어 봤어. ${card.name} 맞아.`))
+  if (tellButton) tellButton.onclick = async () => status(await send('봉투 뜯어 봤어. 진짜 안에 적혀 있더라.', here))
   const name = $('.e-name').getBoundingClientRect()
   const floor = innerHeight - css('--lip')
   if (kind === 'hit') {
@@ -289,12 +290,25 @@ function undo() {
 
 const hitHtml = () => `<div class="e-result"><p class="pen e-say" tabindex="-1">거봐. <br>${BETS[bet].saved}</p>
 <div class="e-acts"><button type="button" class="e-btn" data-send>이번엔 내가 보내기</button>${who ? `<button type="button" class="e-btn line" data-tell>${who}에게 알리기</button>` : another('e-btn line')}</div><p class="e-status" role="status"></p></div>`
+/** 다음에 첫 화면에 오면 그 뒤에 어떻게 됐는지 알려 주려고, 뜯은 질문을 이 브라우저에만 적어 둔다. */
+const remember = () => { try { localStorage['bongtu-last'] = JSON.stringify({ slug, week }) } catch { /* 저장이 막힌 브라우저 */ } }
+/** 이 봉투가 다음에 언제, 또는 지난번에 어떻게 뜯겼는지 한 줄 */
+function laterHtml() {
+  const { next, past, opened, ics } = root.dataset
+  const link = (text) => `<a href="${opened}#${slug}">${text}</a>`
+  const [hit, all] = (past ?? '').split('/').map(Number)
+  const line = next ? `이 질문은 ${words.monthDay(next)}에 여섯 곳이 다시 답해요. 그 답도 미리 적어서 봉해 뒀어요. ${link('월요일 아침에 맞춰 보기')}`
+    : all ? `이 이름은 답이 나오기 전에 봉해 뒀던 거예요. ${words.monthDay(week)}에 답 ${all}개 중 ${hit}개가 이 이름부터 댔어요. ${link('뜯은 봉투 보기')}`
+    : `새 답은 일요일마다 나와요. ${link('월요일 아침에 뜯은 봉투 보기')}`
+  return `<p class="e-later">${line} <a href="${ics}">달력에 적어 두기</a></p>`
+}
 function endHtml(kind) {
   const rows = words.NO_POSTSCRIPT.includes(group) ? [] : card.seldom
   const ps = rows.length ? `<section class="e-ps"><p class="pen">${esc(words.postscript(card.name, group))}</p>
 <ul>${rows.map((s) => `<li><b class="pen${s.name.length > 11 ? ' long' : ''}">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>` : esc(s.name)}</b>${tally(s.times, s.times, 24)}<span>${times(s.times)} 번</span></li>`).join('')}</ul>
 <small>같은 ${times(card.trials)} 번의 답에서 드물게 나온 이름이에요. 누르면 GenRank.com으로 가요.</small></section>` : ''
-  return `${ps}<div class="e-end">${asked ? '' : '<button type="button" class="e-link e-undo">다시 고르기</button>'}<button type="button" class="e-link e-again">다시 붙여서 뜯기</button>${who || kind === 'miss' ? another('e-link') : ''}<a class="e-link" href="${root.dataset.q}${slug}/">여섯 곳이 한 말 보기</a><button type="button" class="e-link e-mute"></button></div>`
+  const read = `<p class="e-later">${kind === 'miss' ? '네 AI가 댄 이름은 여섯 곳 답에 있었을까요?' : '여섯 곳이 정말 그렇게 말했는지 궁금하면'} <a href="${esc(card.url)}" target="_blank" rel="noopener">GenRank.com에서 답 전부 읽기</a></p>`
+  return `${ps}${read}${laterHtml()}<div class="e-end">${asked ? '' : '<button type="button" class="e-link e-undo">다시 고르기</button>'}<button type="button" class="e-link e-again">다시 붙여서 뜯기</button>${who || kind === 'miss' ? another('e-link') : ''}<a class="e-link" href="${root.dataset.q}${slug}/">여섯 곳이 한 말 보기</a><button type="button" class="e-link e-mute"></button></div>`
 }
 
 /* ── 처음 ── */
@@ -321,6 +335,7 @@ async function ready() {
   makeSheet()
   fitQuestion()
   root.dataset.ready = ''
+  $('.e-fail').hidden = true
   penFor('거봐. 커피값 굳었다.')
   if (early) tear.auto()
   if (!onTime) fonts.then(() => { prepare(); if (phase === 'open') fitName(); else { makeSheet(sheet); fitQuestion() } }) // 늦게 온 손글씨로 다시 적는다

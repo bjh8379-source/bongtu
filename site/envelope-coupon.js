@@ -4,7 +4,7 @@ import { arrow, loop, picture, RED, seal, usedMark } from './envelope-ink.js'
 import { Sheet, clamp } from './envelope-paper.js'
 import { sound } from './envelope-sound.js'
 import { another } from './envelope-send.js'
-import { $, bet, calm, card, esc, grab, play, pull, ratio, roller, say, send, soft, status, strip, uncover, wake, who } from './envelope-stage.js'
+import { $, bet, calm, card, esc, grab, here, play, pull, ratio, roller, say, send, soft, status, strip, uncover, wake, who } from './envelope-stage.js'
 
 /** 지금 놓여 있는 쿠폰: 뜯는 손, 동그라미 친 것, 보냈는지 */
 export let coupon = null
@@ -109,7 +109,7 @@ function makeCoupon() {
   const share = async () => {
     if (!who) return
     coupon.asked = true
-    const result = await send(order())
+    const result = await send(order(), here)
     if (!coupon) return
     coupon.sent ||= result === 'sent' || result === 'copied'
     seen()
@@ -123,7 +123,7 @@ function makeCoupon() {
 }
 const order = () => {
   const p = prize()
-  return [p.slip, ...(bet === 'none' ? [] : [`낼 사람: ${who}`]), `까닭: ${josa(card.name, '이', '가')} 먼저 안 나왔음`, `${p.ask}: ${coupon.want ?? '아무거나'}`].join('\n')
+  return [p.slip, ...(bet === 'none' ? [] : [`낼 사람: ${who}`]), '까닭: 내 AI는 다른 이름부터 댔음', `${p.ask}: ${coupon.want ?? '아무거나'}`].join('\n')
 }
 /** 뜯은 표에는 정말 보냈을 때만 도장을 찍는다. 공유 창을 그냥 닫았으면 찍지 않는다. */
 function seen() {

@@ -16,7 +16,7 @@ export const lay = (text) => {
 }
 
 export const boxes = (word) => `<span class="pc pen" aria-hidden="true">${[...word.replace(/\s/g, '')].map((c) => `<i>${esc(c)}</i>`).join('')}</span>`
-export const stamp = (group, href) => `<span class="stamp" aria-hidden="true"><img src="${href(`draw/stamp-${nameSlug(group)}.svg`)}" alt="" width="88" height="107" loading="lazy"><b>${esc(group)}</b></span>`
+export const stamp = (group, href) => `<span class="stamp" aria-hidden="true"><img src="${href(`draw/stamp-${nameSlug(group)}.svg`)}" alt="" width="88" height="107"><b>${esc(group)}</b></span>`
 
 /** 봉한 봉투 한 통. 위쪽 봉투가 아래를 덮으므로 보여야 할 것은 윗부분에 둔다. */
 export const sealedEnvelope = (card, href) => `<li class="mail" style="${lay(card.slug).style}"><a href="${href(`b/${card.slug}/`)}"><span class="pen q" style="--s:${Math.min(1, 14 / wide(card.question)).toFixed(2)}">${esc(card.question)}</span>${stamp(card.group, href)}</a></li>`

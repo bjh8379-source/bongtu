@@ -38,7 +38,7 @@ await build({ out: join(work, 'dist'), cache, week: WEEK, quick: true, history: 
 /** 올릴 폴더 하나를 살핀다. 지어낸 자료로 만든 것과 실제로 올릴 것에 똑같이 쓴다. */
 async function look(dir) {
   const names = (await readdir(dir, { recursive: true, withFileTypes: true })).filter((f) => f.isFile()).map((f) => relative(dir, join(f.parentPath, f.name)).normalize('NFC'))
-  const files = new Map(await Promise.all(names.map(async (n) => [n, /\.(html|css|js|json|txt|xml|svg|webmanifest)$/.test(n) ? await readFile(join(dir, n), 'utf8') : null])))
+  const files = new Map(await Promise.all(names.map(async (n) => [n, /\.(html|css|js|json|txt|xml|svg|ics|webmanifest)$/.test(n) ? await readFile(join(dir, n), 'utf8') : null])))
   return { files, pages: [...files].filter(([n]) => n.endsWith('.html')) }
 }
 
@@ -62,7 +62,7 @@ function checkLinks({ files, pages }, quick) {
     const id = decodeURIComponent(url.hash.slice(1))
     if (!files.has(to) || (id && id !== 'send' && !to.startsWith('print/') && !files.get(to)?.includes(`id="${id}"`))) broken.push(`${from} → ${link}`)
   }
-  for (const [n, html] of pages) for (const m of html.matchAll(/\s(?:href|src|data-list)="([^"]*)"|property="og:(?:image|url)" content="([^"]*)"/g)) check(n, m[1] ?? m[2])
+  for (const [n, html] of pages) for (const m of html.matchAll(/\s(?:href|src|data-list|data-opened|data-ics)="([^"]*)"|property="og:(?:image|url)" content="([^"]*)"/g)) check(n, m[1] ?? m[2])
   for (const [n, css] of files) if (n.endsWith('.css')) for (const m of css.matchAll(/url\((['"]?)([^)]+?)\1\)/g)) check(n, m[2])
   for (const m of files.get('sitemap.xml').matchAll(/<loc>([^<]+)</g)) check('sitemap.xml', m[1])
   assert.deepEqual([...new Set(broken)], [])
@@ -172,6 +172,26 @@ test('이름 쪽 설명에 적은 수는 표시한 수와 같다', () => {
     const desc = html.match(/name="description" content="([^"]+)"/)[1]
     assert.match(desc, hits === marks.length ? /여섯 곳이 다 / : new RegExp(`여섯 곳 중 ${count[hits]} 곳이 `), n)
   }
+})
+test('봉투에는 다음에 뜯을 날과 이미 뜯은 결과가 적히고, 첫 화면 자료에는 이름이 없다', () => {
+  const html = page('b/plants-best-general-2/index.html')
+  const mine = record.envelopes.find((e) => e.slug === 'plants-best-general-2')
+  assert.match(html, /data-next="2027-01-03"/)
+  assert.ok(html.includes(`data-past="${mine.said.filter((s) => s.hit).length}/${mine.said.length}"`))
+  assert.doesNotMatch(page('b/museums-world-ko/index.html'), /data-(next|past)=/) // 이번에 봉하지도 뜯지도 않은 질문
+  const later = page('index.html').match(/id="later">(.*?)<\/script>/)[1]
+  const { opened, next, q } = JSON.parse(later)
+  assert.deepEqual([opened, next, Object.keys(q).length], [WEEK, '2027-01-03', chosen.length])
+  assert.deepEqual(q['plants-best-general-2'], [mine.question, mine.said.filter((s) => s.hit).length, mine.said.length, 1])
+  for (const e of chosen) assert.ok(!later.includes(e.name), e.name)
+})
+test('달력 파일은 다음 일요일 답이 나온 월요일 아침부터 매주 알린다', () => {
+  const ics = page('next.ics')
+  assert.match(ics, /DTSTART:20270104T010000Z\r\n/) // 한국 시각 오전 10시
+  assert.ok(ics.split('\r\n').every((l) => Buffer.byteLength(l) <= 75))
+})
+test('GenRank.com을 참고한 답에는 그렇게 적는다', () => {
+  assert.equal(page('q/plants-best-general-2/index.html').match(/GenRank\.com을 달아 둔 답/g).length, 2) // 지어낸 답에서는 네이버 두 곳
 })
 test('이 파일을 돌려도 올릴 dist/ 는 그대로다', async () => {
   const at = () => stat(new URL('../dist/index.html', import.meta.url)).then((s) => s.ino, () => null)
