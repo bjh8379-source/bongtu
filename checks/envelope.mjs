@@ -62,9 +62,10 @@ test('주소는 모두 href 를 거치고, 부르는 파일은 모두 있다', a
   assert.deepEqual(preloads.toSorted(), [...called].slice(1).toSorted())
 })
 
-test('보낼 질문 목록에는 이름이 없다', () => {
-  const list = sendList(CARDS)
-  assert.deepEqual(JSON.parse(list).map((c) => Object.keys(c).join()), ['slug,question,group,easy', 'slug,question,group', 'slug,question,group,easy'])
+test('보낼 질문 목록에는 이름이 없고, 세 곳이 다 맞은 쉬운 질문만 먼저 꺼낸다', () => {
+  const told = (c, ...hits) => ({ ...c, said: ['gpt', 'gemini', 'claude', 'naver'].map((key, i) => ({ key, hit: hits[i] })) })
+  const list = sendList([told(CARDS[0], true, true, true, false), told(CARDS[1], true, true, true, true), told(CARDS[2], false, true, true, true), CARDS[0]])
+  assert.deepEqual(JSON.parse(list).map((c) => Object.keys(c).join()), ['slug,question,group,easy', 'slug,question,group', 'slug,question,group', 'slug,question,group'])
   for (const c of CARDS) assert.ok(!list.includes(c.name))
 })
 

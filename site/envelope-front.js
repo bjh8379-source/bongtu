@@ -74,6 +74,7 @@ export async function copyQuestion() {
   main.textContent = '복사했어요. AI한테 물어보고 와요'
   five('물어보고와')
   say('복사했어요. AI한테 물어보고 와요.')
+  $('.e-also').innerHTML = doors()
   // 다녀오면 큰 단추가 뜯기로 바뀌어 있다. 바로 바꾸면 두 번 누른 손가락이 봉투를 뜯어 버린다.
   swap = setTimeout(() => {
     if (!main.isConnected) return
@@ -82,27 +83,39 @@ export async function copyQuestion() {
   }, 2500)
 }
 
+/** 복사한 질문을 붙여 넣으러 갈 곳. 첫 화면만 연다. 네이버는 물을 칸이 검색창이라 질문을 넣어서 연다. */
+const doors = () => Object.entries({ ChatGPT: 'https://chatgpt.com/', Gemini: 'https://gemini.google.com/', Claude: 'https://claude.ai/new', 네이버: `https://search.naver.com/search.naver?query=${encodeURIComponent(card.question)}` })
+  .map(([call, url]) => `<a class="e-link" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${call} 새 창으로 열기">${call}</a>`).join('')
+
 /* ── 지난 일요일 답 ── */
+/** 평소 쓰는 AI를 고르는 칸을 host 에 그린다. 고르면 그 AI가 한 답을 pick 에 넘긴다. */
+export function choices(host, pick) {
+  const told = card.said.filter((a) => a.first) // 이름이 빠진 채로 온 답은 보여 줄 것이 없다
+  host.innerHTML = `<div class="e-ais" role="group" aria-label="평소 쓰는 AI">${told.map((a, i) => `<button type="button" data-i="${i}">${esc(a.call)}</button>`).join('')}</div>
+<p class="e-rule">평소 쓰는 AI를 골라요. ${words.monthDay(week)}에 같은 질문을 했을 때 나온 답을 보여 줘요.</p>`
+  host.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => pick((asked = told[b.dataset.i])) })
+  host.querySelector('button').focus({ preventScroll: true })
+}
 export function pickAi() {
   inside()
   asked = null
   corner('e-open', '물어봤으면 뜯기', '아직뜯지마')
-  const told = card.said.filter((a) => a.first) // 이름이 빠진 채로 온 답은 보여 줄 것이 없다
-  panel.innerHTML = `<div class="e-ais" role="group" aria-label="평소 쓰는 AI">${told.map((a, i) => `<button type="button" data-i="${i}">${esc(a.call)}</button>`).join('')}</div>
-<p class="e-rule">평소 쓰는 AI를 골라요. ${words.monthDay(week)}에 같은 질문을 했을 때 나온 답을 보여 줘요.</p>
-<button type="button" class="e-link e-back-ask">직접 물어볼래요</button>`
-  panel.querySelectorAll('[data-i]').forEach((b) => { b.onclick = () => showAnswer(told[b.dataset.i]) })
+  choices(panel, showAnswer)
+  panel.insertAdjacentHTML('beforeend', '<button type="button" class="e-link e-back-ask">직접 물어볼래요</button>')
   $('.e-back-ask').onclick = () => { askPanel(); fitQuestion(); $('.e-copy').focus({ preventScroll: true }) }
   fitQuestion()
-  panel.querySelector('button').focus({ preventScroll: true })
 }
-function showAnswer(a) {
-  asked = a
+/** 그 AI가 한 말에서 이름이 처음 나온 대목 */
+export function toldHtml(a) {
   const mark = (s) => `<mark>${esc(s)}</mark>`
   const q = a.quote
-  const text = !q ? `${mark(a.first)}부터 말했어요.` : q.table ? `표 맨 위에 ${mark(q.name)}${josa(q.name, '이라고', '라고').slice(q.name.length)} 적었어요.` : `“${esc(q.before)}${mark(q.name)}${esc(q.after)}”`
-  panel.innerHTML = `<p class="e-said" tabindex="-1">${text}</p>
-<p class="e-rule">${esc(a.real)}, ${words.koreanDay(a.at)}에 한 답이에요.${a.maker ? ` ${esc(a.call)} 앱의 답은 이와 다를 수 있어요.` : ''} 출처: <a href="${esc(card.url)}" target="_blank" rel="noopener">GenRank.com</a></p>
+  return !q ? `이 답에는 ${mark(a.first)}${josa(a.first, '이', '가').slice(a.first.length)} 먼저 나왔어요.` : q.table ? `표를 그려 답했어요. 표에는 ${mark(q.name)}${josa(q.name, '이', '가').slice(q.name.length)} 먼저 나왔어요.` : `“${esc(q.before)}${mark(q.name)}${esc(q.after)}”`
+}
+/** 누가 언제 한 답인지. 앱과 같은 모델이 아닐 수 있다는 말도 붙인다. */
+export const whoTold = (a) => `${esc(a.real)}, ${words.koreanDay(a.at)}에 한 답이에요.${a.maker ? ` ${esc(a.call)} 앱의 답은 이와 다를 수 있어요.` : ''}`
+function showAnswer(a) {
+  panel.innerHTML = `<p class="e-said" tabindex="-1">${toldHtml(a)}</p>
+<p class="e-rule">${whoTold(a)} 출처: <a href="${esc(card.url)}" target="_blank" rel="noopener">GenRank.com</a></p>
 <button type="button" class="e-btn e-open">이제 뜯기</button>`
   corner('e-other', '다른 AI 고르기', '이제뜯어봐')
   fitQuestion()

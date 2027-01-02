@@ -111,7 +111,10 @@ a.e-link{display:inline-flex;align-items:center}
 .e-pick button:active{background:#f3f3f1}
 .e-pick.done button:not(.mine){opacity:.28}
 .e-pick svg{width:25px;height:25px;fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round}
+.bongtu .e-pick .e-not-yet{height:44px;margin-top:4px;border:0;font-size:14px;font-weight:400}
 .e-told{margin-top:auto;padding-top:20px;font-weight:600;font-size:16px}
+.e-told .e-said,.e-told .e-rule{font-weight:400}
+.e-instead{margin-top:auto;padding-top:20px}
 .e-result{margin-top:20px}
 .e-say{font-size:42px}
 .e-acts{display:grid;gap:10px;margin-top:18px}
@@ -186,7 +189,7 @@ a.e-link{display:inline-flex;align-items:center}
   .bongtu{--lip:70px;--show:101px}
   .e-slip{padding-top:26px}.e-lead{font-size:27px}.e-name{padding:18px 0 22px}.e-name canvas{top:-16px}
   .e-proof{font-size:14.5px;line-height:1.6}.e-crease{height:30px;background-position:0 -6px}
-  .e-pick{padding-top:12px}.e-pick button{height:52px}.e-told{padding-top:12px}
+  .e-pick,.e-instead{padding-top:12px}.e-pick button{height:52px}.e-told{padding-top:12px}
   .e-told{font-size:15px}.e-result{margin-top:12px}.e-say{font-size:36px}.e-say.two{font-size:min(27px,7.1vw)}.e-say br{display:none}.e-acts{margin-top:12px}
   .e-coupon{margin-top:12px}
 }

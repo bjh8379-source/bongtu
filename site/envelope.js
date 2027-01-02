@@ -4,9 +4,9 @@ import { arrow, crayon, ring, slash, tally } from './envelope-ink.js'
 import { Sheet, clamp, mix } from './envelope-paper.js'
 import { buzz, sound } from './envelope-sound.js'
 import { $, bet, calm, card, css, esc, glide, grab, group, hash, here, inside, play, pull, ratio, roller, root, say, send, slug, soft, status, strip, wake, week, who } from './envelope-stage.js'
-import { asked, copyQuestion, fitQuestion, muteButton, pickAi, receive } from './envelope-front.js'
+import { asked, choices, copyQuestion, fitQuestion, muteButton, pickAi, receive, toldHtml, whoTold } from './envelope-front.js'
 import { coupon, couponUp, dropCoupon, missHtml, redoCoupon } from './envelope-coupon.js'
-import { another, pickAnother, writeCompose } from './envelope-send.js'
+import { another, pickAnother, remember, writeCompose } from './envelope-send.js'
 
 const { BETS, josa, times } = words
 const [back, slip, front, grip] = ['.e-back', '.e-slip', '.e-front', '.e-grip'].map($)
@@ -111,6 +111,7 @@ async function opening() {
   phase = 'open'
   front.inert = true
   inside()
+  remember()
   writeSlip()
   const from = scrollY
   const to = Math.round(root.getBoundingClientRect().top + scrollY)
@@ -176,15 +177,31 @@ async function reseal(next) {
 const O = '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M9 4.5C3 7 1.5 15 6 20c4.5 4.5 13 3.5 16-2.5C25 11 20.5 3 12.5 3.2c-2 .1-4 .8-5.5 2.3"/></svg>'
 const X = '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M21.5 2.5C16 9 9 17 4 23.5"/></svg>'
 function writeSlip() {
-  const told = asked && `<p class="e-told">${esc(josa(asked.real, '은', '는'))} ${words.koreanDay(asked.at)}에 ${esc(asked.first)}부터 말했어요.</p>`
+  const told = asked && `<p class="e-told">${esc(asked.real)}, ${words.koreanDay(asked.at)} 답에는 ${esc(josa(asked.first, '이', '가'))} 먼저 나왔어요.</p>`
   slip.innerHTML = `<p class="pen e-lead">네 AI도 이거부터 댔지?</p>
 <h2 class="pen e-name" tabindex="-1"><b>${esc(card.name)}</b><canvas aria-hidden="true"></canvas></h2>
 <p class="e-proof">${words.proof(card, week)} <span class="e-src">출처: <a href="${esc(card.url)}" target="_blank" rel="noopener">GenRank.com</a></span></p>
 <i class="e-crease" aria-hidden="true"></i>
 <div class="e-tally">${tally(card.trials, card.mentions)}</div>
-${told || `<div class="e-pick"><p>내 AI도 이 이름부터 말했나요?</p><div><button type="button" data-mark="hit">${O}맞았어</button><button type="button" data-mark="miss">${X}빗나갔어</button></div></div>`}
+${told || `<div class="e-pick"><p>내 AI도 이 이름부터 말했나요?</p><div><button type="button" data-mark="hit">${O}맞았어</button><button type="button" data-mark="miss">${X}빗나갔어</button></div><button type="button" class="e-link e-not-yet">아직 안 물어봤어</button></div>`}
 <div class="e-after" hidden></div>`
   slip.querySelectorAll('[data-mark]').forEach((b) => { b.onclick = () => mark(b.dataset.mark, b) })
+  if ($('.e-not-yet')) $('.e-not-yet').onclick = instead
+}
+/** 묻지 않고 뜯은 사람에게는, 평소 쓰는 AI가 지난 일요일에 한 답으로 대신 맞춰 준다. */
+function instead() {
+  const pick = $('.e-pick')
+  const box = Object.assign(document.createElement('div'), { className: 'e-instead' })
+  pick.replaceWith(box)
+  choices(box, async (a) => {
+    box.className = 'e-told'
+    box.innerHTML = `<p class="e-said">${toldHtml(a)}</p><p class="e-rule">${whoTold(a)}</p>`
+    await glide(Math.min(0, $('.e-name').getBoundingClientRect().top - 14)) // 이름에 동그라미가 그려지는 것이 보이게
+    mark(a.hit ? 'hit' : 'miss')
+  })
+  box.insertAdjacentHTML('beforeend', '<button type="button" class="e-link">물어보고 올게요</button>')
+  box.lastChild.onclick = () => { box.replaceWith(pick); $('.e-not-yet').focus({ preventScroll: true }) }
+  glide(Math.max(0, box.getBoundingClientRect().bottom + 16 - innerHeight + css('--lip')))
 }
 function fitName() {
   const b = $('.e-name b')
@@ -234,7 +251,6 @@ function pencil(kind, still) {
 async function mark(kind, button) {
   if (marked) return
   marked = kind
-  remember()
   sound.wake()
   const pick = $('.e-pick')
   if (pick) { pick.classList.add('done'); button?.classList.add('mine'); pick.inert = true }
@@ -265,7 +281,7 @@ async function mark(kind, button) {
 /** 속지가 길어지면 가운데 있던 이름이 위로 당겨진다. 뚝 뛰지 않고 옮겨 가게 한다. */
 function settling() {
   const was = [...slip.children].map((e) => [e, e.getBoundingClientRect().top])
-  const last = $('.e-tally')
+  const last = $('.e-told') ?? $('.e-tally') // 새로 나오는 글은 바로 위의 것과 같이 움직인다
   return () => {
     if (calm) return
     const moved = (e, top) => top - e.getBoundingClientRect().top
@@ -291,8 +307,6 @@ function undo() {
 
 const hitHtml = () => `<div class="e-result"><p class="pen e-say" tabindex="-1">거봐. <br>${BETS[bet].saved}</p>
 <div class="e-acts"><button type="button" class="e-btn" data-send>이번엔 내가 보내기</button>${who ? `<button type="button" class="e-btn line" data-tell>${who}에게 알리기</button>` : another('e-btn line')}</div><p class="e-status" role="status"></p></div>`
-/** 다음에 첫 화면에 오면 그 뒤에 어떻게 됐는지 알려 주려고, 뜯은 질문을 이 브라우저에만 적어 둔다. */
-const remember = () => { try { localStorage['bongtu-last'] = JSON.stringify({ slug, week }) } catch { /* 저장이 막힌 브라우저 */ } }
 /** 이 봉투가 다음에 언제, 또는 지난번에 어떻게 뜯겼는지 한 줄 */
 function laterHtml() {
   const { next, past, opened, ics } = root.dataset

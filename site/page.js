@@ -1,6 +1,6 @@
 // 봉투가 아닌 쪽에서만 쓰는 작은 도움. 이 파일이 없어도 글과 링크는 모두 쓸 수 있다.
 
-// 봉투 고르기: 질문에 든 말로 찾기
+// 봉투 고르기: 질문에 든 말로 찾기. 옆에 붙은 GenRank.com 링크의 글은 보지 않는다.
 const word = document.querySelector('#word')
 if (word) {
   const tight = (s) => s.toLowerCase().replace(/\s/g, '')
@@ -13,7 +13,7 @@ if (word) {
     for (const b of bunches) {
       const inGroup = tight(b.querySelector('h3').textContent).includes(want)
       let here = 0
-      for (const li of b.querySelectorAll('li')) here += !(li.hidden = !inGroup && !tight(li.textContent).includes(want))
+      for (const li of b.querySelectorAll('li')) here += !(li.hidden = !inGroup && !tight(li.firstElementChild.textContent).includes(want))
       b.hidden = !here
       found += here
     }
@@ -29,7 +29,9 @@ document.addEventListener('click', async (e) => {
   const say = a.parentElement.nextElementSibling ?? a.parentElement.insertAdjacentElement('afterend', document.createElement('div'))
   say.setAttribute('role', 'status')
   try {
-    const bytes = await (await fetch(a.href)).arrayBuffer()
+    const got = await fetch(a.href)
+    if (!got.ok) throw new Error(got.status) // 오류 쪽의 글로 지문을 재면 고친 글이라고 잘못 말하게 된다
+    const bytes = await got.arrayBuffer()
     const sum = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map((b) => b.toString(16).padStart(2, '0')).join('')
     const text = document.createElement('pre')
     text.textContent = new TextDecoder().decode(bytes)
@@ -56,12 +58,27 @@ if (later) try {
   const again = document.querySelector('#again'), mine = document.querySelector('#mine')
   if (all && opened > last.week) {
     const [, m, d] = opened.split('-').map(Number)
-    const told = hit === all ? `${count(all)} 곳이 다 봉투 속 이름부터 댔어요.` : hit ? `${count(all)} 곳 중 ${count(hit)} 곳이 봉투 속 이름부터 댔어요.` : `${count(all)} 곳이 다 다른 이름부터 댔어요.`
+    const told = hit === all ? `${count(all)} 곳이 다 봉투 속 이름부터 댔어요.` : hit ? `${count(all)} 곳 중 ${count(hit)} 곳이 봉투 속 이름부터 댔어요.` : `${count(all)} 곳 다 다른 이름이 먼저 나왔어요.`
     const a = Object.assign(document.createElement('a'), { href: `opened/#${last.slug}`, textContent: '맞춰 본 것 보기' })
-    again.append(`지난번에 뜯은 ‘${question}’ 봉투, ${m}월 ${d}일 답에서는 ${told} `, a)
+    again.append(`지난번에 ${last.sent ? '보낸' : '뜯은'} ‘${question}’ 봉투, ${m}월 ${d}일 답에서는 ${told} `, a)
     again.hidden = false
   } else if (sealed && mine && next > last.week) {
-    mine.textContent = `지난번에 뜯은 ‘${question}’도 이 안에 있어요.`
+    mine.textContent = `지난번에 ${last.sent ? '보낸' : '뜯은'} ‘${question}’도 이 안에 있어요.`
     mine.hidden = false
   }
+} catch { /* 뜯은 적이 없거나 저장이 막힌 브라우저 */ }
+
+// 첫 화면의 봉투를 이미 뜯었으면 안 뜯은 봉투로 이어 준다. 목록을 못 받으면 아무 말도 하지 않는다.
+const front = later && document.querySelector('.bongtu')
+if (front) try {
+  const torn = JSON.parse(localStorage['bongtu-torn'])
+  if (torn.includes(front.dataset.slug)) fetch(front.dataset.list).then((r) => r.json()).then((all) => {
+    const fresh = all.filter((c) => !torn.includes(c.slug))
+    const some = fresh.filter((c) => c.easy)
+    const [c] = (some.length ? some : fresh).sort(() => Math.random() - 0.5)
+    if (!c) return
+    const again = document.querySelector('#again')
+    again.append(again.hidden ? '' : ' ', '이 봉투는 지난번에 뜯었어요. ', Object.assign(document.createElement('a'), { href: `${front.dataset.b}${c.slug}/`, textContent: '안 뜯은 봉투 뜯기' }))
+    again.hidden = false
+  }).catch(() => {})
 } catch { /* 뜯은 적이 없거나 저장이 막힌 브라우저 */ }

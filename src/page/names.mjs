@@ -1,5 +1,5 @@
 // 이름 쪽(/n/). 한 이름이 어느 질문에서 먼저 나오고 어느 질문에서 가끔 나오는지.
-import { markedSlip, nameSize, tornEnvelope } from './parts.mjs'
+import { markedSlip, nameSize, source, tornEnvelope } from './parts.mjs'
 import { crumbs, hrefFrom, NAME } from './shell.mjs'
 import { count, day, esc, josa, nameSlug, tail } from './words.mjs'
 
@@ -14,7 +14,7 @@ function describe(name, [{ question, hits }, ...rest], week) {
 export function namePage({ name, url, firsts, second, seldom, week }) {
   const path = `n/${nameSlug(name)}/`
   const href = hrefFrom(path)
-  const list = (cards) => `<ul class="plain">${cards.map((c) => `<li><a href="${href(`q/${c.slug}/`)}">${esc(c.question)}</a></li>`).join('')}</ul>`
+  const list = (cards) => `<ul class="plain">${cards.map((c) => `<li><a href="${href(`q/${c.slug}/`)}">${esc(c.question)}</a> ${source(c)}</li>`).join('')}</ul>`
   const more = [...firsts, ...second, ...seldom].length > 1
   return {
     path, week, og: `og/q/${firsts[0].slug}.png`, noindex: !more,
@@ -22,7 +22,7 @@ export function namePage({ name, url, firsts, second, seldom, week }) {
     desc: describe(name, firsts, week),
     body: `<main id="main" class="page">
 <h1 class="by-name"><span class="pen" style="--s:${nameSize(name)}">${esc(name)}</span>부터 나온 질문</h1>
-<p class="small">${day(week)} 답에서 셌어요. 동그라미가 ${esc(name)}부터 댄 답, 빗금이 다른 이름부터 댄 답이에요.</p>
+<p class="small">${day(week)} 답에서 셌어요. 동그라미가 ${esc(name)}부터 댄 답, 빗금이 다른 이름이 먼저 나온 답이에요.</p>
 <div class="pile">${firsts.map((f) => tornEnvelope({
     key: f.slug, slip: markedSlip(name, f.hits),
     front: `<p class="pen">${f.open ? `<a href="${href(`q/${f.slug}/`)}">${esc(f.question)}</a>` : `<a href="${f.url}" rel="noopener">${esc(f.question)}</a>`}</p>`,

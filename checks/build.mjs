@@ -190,6 +190,23 @@ test('달력 파일은 다음 일요일 답이 나온 월요일 아침부터 매
   assert.match(ics, /DTSTART:20270104T010000Z\r\n/) // 한국 시각 오전 10시
   assert.ok(ics.split('\r\n').every((l) => Buffer.byteLength(l) <= 75))
 })
+test('빗나간 답은 봉투 속 이름보다 먼저 나왔다고만 적는다', () => {
+  const missed = record.envelopes.find((e) => e.said.some((s) => !s.hit && s.first))
+  const told = textOf(page(`opened/${WEEK}/index.html`))
+  assert.match(told, /답에는 ‘[^’]+’[이가] 먼저 나왔어요/)
+  assert.ok(!textOf(page(`q/${missed.slug}/index.html`)).includes('다른 이름부터 댔어요'))
+})
+test('사이트맵의 날짜는 봉하거나 뜯은 날을 따른다', () => {
+  const dates = Object.fromEntries([...page('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)</g)].map(([, url, d]) => [url.slice(ORIGIN.length), d]))
+  assert.equal(dates['opened/2027-01-03/'], '2027-01-02') // 한국 시각 1월 2일 밤 8시에 봉함
+  assert.equal(dates[''], '2027-01-02')
+  assert.equal(dates['q/plants-best-general-2/'], WEEK)
+})
+test('첫 화면에 적은 드문 질문의 수는 세어 둔 파일과 같다', async () => {
+  const rare = await json(new URL('../data/rare.json', import.meta.url))
+  assert.ok(rare.all < rare.answered && rare.answered <= rare.received)
+  for (const path of ['index.html', 'how/index.html']) assert.ok(textOf(page(path)).includes(`${rare.answered.toLocaleString('en')}개`) && textOf(page(path)).includes(`${rare.all}개였어요`), path)
+})
 test('GenRank.com을 참고한 답에는 그렇게 적는다', () => {
   assert.equal(page('q/plants-best-general-2/index.html').match(/GenRank\.com을 달아 둔 답/g).length, 2) // 지어낸 답에서는 네이버 두 곳
 })

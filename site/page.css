@@ -32,7 +32,7 @@ ul{list-style:none}
 .page p+p{margin-top:8px}
 .page p,.page li,.page dd,.bottom p{text-wrap:pretty}
 .page .pen{text-wrap:balance}
-.under{padding-top:0}
+.under{padding-top:0}.when-to{padding-top:30px}
 .more{margin-top:14px!important;display:flex;flex-wrap:wrap;gap:2px 18px}
 .more a{padding:6px 0;font-weight:600;font-size:15px}
 .line{max-width:calc(var(--wide) + 2*var(--pad));margin:0 auto;padding:0 var(--pad) 4px;font-size:16px;line-height:1.4;font-weight:600;text-wrap:balance}
@@ -136,7 +136,8 @@ mark{background:transparent center bottom/100% 7px no-repeat;color:var(--ink);fo
 .plain{margin-top:8px}
 .plain a{display:inline-block;padding:7px 0;line-height:1.5;text-decoration-color:var(--line)}
 .plain a:hover{text-decoration-color:var(--ink)}
-.plain a:has(+.src){margin-right:8px}.plain .src{font-size:13px;color:var(--sub);white-space:nowrap}
+.plain li:has(>.src){display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.src{font-size:13px;color:var(--sub);white-space:nowrap}
 .by-name .pen{text-wrap:balance;line-height:1;font-size:calc(104px*var(--s));letter-spacing:-.01em;margin-right:3px}
 
 /* 질문 찾기 */
@@ -160,9 +161,9 @@ mark{background:transparent center bottom/100% 7px no-repeat;color:var(--ink);fo
 .tag small{display:block;font-size:11.5px;color:var(--red)}
 .tag b{font-size:20px;font-weight:600}
 .prints{margin-top:18px!important}
-.prints li{border-bottom:1px solid var(--line);padding:10px 0 9px}
-.prints .pen{display:block;font-size:24px}
-.prints code{display:block;margin-top:5px;font:11px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--sub);word-break:break-all}
+.prints li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 14px;border-bottom:1px solid var(--line);padding:10px 0 9px}
+.prints .pen{flex:1;font-size:24px}
+.prints code{flex:0 0 100%;margin-top:5px;font:11px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--sub);word-break:break-all}
 
 /* 읽는 쪽 */
 .how h2{margin-top:48px}

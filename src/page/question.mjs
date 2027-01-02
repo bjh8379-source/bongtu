@@ -8,22 +8,22 @@ const spoken = (q) => `${q.before}${q.name}${q.after}`.trim()
 const isSentence = (s) => s.quote && !s.quote.table
 
 /** 여섯 곳이 한 말. 견주는 표가 아니라 한 곳씩 한 말을 옮겨 적는다. */
-function quote(s, i) {
+function quote(s, i, card) {
   const name = (text) => `<mark class="u${(i % 3) + 1}">${esc(text)}</mark>`
   const said = !s.first
     ? '<p class="told">받은 글에 이름이 빠져 있어서 무엇부터 댔는지 확인하지 못했어요. 빗나간 것으로 셌어요.</p>'
     : isSentence(s)
     ? `<blockquote><p>${esc(s.quote.before)}${name(s.quote.name)}${esc(s.quote.after)}</p></blockquote>`
-    : `<p class="told">${s.quote ? '표를 그려 답했어요. 표에서' : '이 답에서'} 맨 먼저 나온 이름은 ${name(s.first)}${tail(s.first, '이에요', '예요')}.</p>`
+    : `<p class="told">${s.quote ? '표를 그려 답했어요. 표에서' : '이 답에서'} ${s.hit ? '맨' : `${esc(card.name)}보다`} 먼저 나온 이름은 ${name(s.first)}${tail(s.first, '이에요', '예요')}.</p>`
   const real = s.real && s.real !== s.call ? ` <span>${esc(s.real)}</span>` : ''
-  return `<li><p class="who">${esc(s.call)}${real}${s.hit || !s.first ? '' : ' <span>다른 이름부터 댔어요</span>'}</p>${said}${s.cites ? '<p class="small">참고한 자료에 GenRank.com을 달아 둔 답이에요.</p>' : ''}</li>`
+  return `<li><p class="who">${esc(s.call)}${real}${s.hit || !s.first ? '' : ' <span>다른 이름이 먼저 나왔어요</span>'}</p>${said}${s.cites ? '<p class="small">참고한 자료에 GenRank.com을 달아 둔 답이에요.</p>' : ''}</li>`
 }
 
 /** 몇 곳이 봉투 속 이름부터 댔는지 한 문장으로 */
 function tellSix({ name, said }) {
   const [hits, others, blank] = [(s) => s.hit, (s) => !s.hit && s.first, (s) => !s.first].map((f) => said.filter(f).length)
   if (hits === said.length) return `${count(hits)} 곳 다 ${name}부터 댔어요.`
-  return `${count(hits)} 곳은 ${name}부터${others ? `, ${count(others)} 곳은 다른 이름부터` : ''} 댔어요.${blank ? ` ${count(blank)} 곳은 받은 글에 이름이 빠져 있었어요.` : ''}`
+  return `${count(hits)} 곳은 ${name}부터 댔어요.${others ? ` ${count(others)} 곳은 다른 이름이 먼저 나왔어요.` : ''}${blank ? ` ${count(blank)} 곳은 받은 글에 이름이 빠져 있었어요.` : ''}`
 }
 
 export function questionPage({ card, week, beside, history, hasName, foldable, hasGroup = true }) {
@@ -53,7 +53,7 @@ ${jeong(card.mentions, card.trials)}
 <section>
 <h2>여섯 곳이 한 말</h2>
 <p class="small">${at} 답에서 이름이 처음 나온 대목만 옮겼어요. ${esc(tellSix(card))}</p>
-<ul class="said">${card.said.map(quote).join('\n')}</ul>
+<ul class="said">${card.said.map((s, i) => quote(s, i, card)).join('\n')}</ul>
 ${card.runnerUp ? `<p>4주 동안 그다음으로 많이 나온 이름은 ${esc(josa(card.runnerUp, '이에요', '예요'))}.</p>` : ''}
 <p class="more"><a href="${card.url}" rel="noopener">GenRank.com에서 답 전부 읽기</a></p>
 </section>

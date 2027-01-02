@@ -21,6 +21,9 @@ export const stamp = (group, href) => `<span class="stamp" aria-hidden="true"><i
 /** 봉한 봉투 한 통. 위쪽 봉투가 아래를 덮으므로 보여야 할 것은 윗부분에 둔다. */
 export const sealedEnvelope = (card, href) => `<li class="mail" style="${lay(card.slug).style}"><a href="${href(`b/${card.slug}/`)}"><span class="pen q" style="--s:${Math.min(1, 14 / wide(card.question)).toFixed(2)}">${esc(card.question)}</span>${stamp(card.group, href)}</a></li>`
 
+/** 원래 질문 쪽. 질문 바로 옆에 붙인다. */
+export const source = (c) => `<a class="src" href="${c.url}" rel="noopener" aria-label="GenRank.com에서 ${esc(c.question)} 보기">GenRank.com</a>`
+
 /** 채점 표시. 맞은 것과 빗나간 것을 같은 크기로 친다. */
 export function marks(hits) {
   if (!hits.length) return '<span class="small">답이 없었어요</span>'

@@ -27,6 +27,7 @@ import { printPage } from './page/print.mjs'
 import { lostPage } from './page/lost.mjs'
 
 const root = new URL('../', import.meta.url).pathname
+const RARE = JSON.parse(await readFile(new URL('../data/rare.json', import.meta.url), 'utf8')) // src/rare.mjs 가 세어 둔 수
 const OLD_WEEKS = 8 // 카톡방에 남은 옛 봉투 주소가 끊기지 않게, 지난 주에만 있던 봉투도 이만큼 거슬러 만든다
 
 /** 받아 둔 답만 읽는다. */
@@ -87,13 +88,15 @@ function namesOf(chosen, cards, answers, week) {
 }
 
 /** 화면에 적을 수. 손으로 적지 않고 그 주 답에서 센다. */
-function countFacts(chosen, cards, answers, looked) {
+function countFacts(chosen, cards, answers, looked, rare) {
   const ais = cards.find((c) => c.said.length === AIS.length)?.said ?? cards[0].said
   const told = chosen.flatMap((e) => answers.get(e.slug).responses.filter((x) => x.status === 'ok'))
   // 답이 GenRank.com 을 참고한 자료로 달고 있는 것. 네이버의 두 기능은 한 집으로 센다.
   const citing = Map.groupBy(told.filter((x) => /genrank\.com/i.test(JSON.stringify(x.citations ?? []))), (x) => (x.model_id.includes('naver') ? '네이버' : ais.find((a) => a.key === aiOf(x.model_id).key)?.real ?? aiOf(x.model_id).call))
   const allSix = cards.filter((c) => c.said.length === AIS.length && c.said.every((s) => s.hit)).length
-  return { looked, made: chosen.length, allSix, ais, told: told.length, citing: [...citing].map(([who, list]) => [who, list.length]).sort((a, b) => b[1] - a[1]) }
+  const naver = cards.flatMap((c) => c.said.filter((s) => s.key.startsWith('naver')).map((s) => ({ ...s, c })))
+  const cited = naver.filter((s) => s.cites)
+  return { looked, made: chosen.length, allSix, rare, naver: { told: naver.length, cited: cited.length, look: [...new Set(cited.map((s) => s.c))] }, ais, told: told.length, citing: [...citing].map(([who, list]) => [who, list.length]).sort((a, b) => b[1] - a[1]) }
 }
 
 /** '달력에 적어 두기'. 월요일 아침마다 지난 일요일 답으로 뜯은 봉투가 올라온다. */
@@ -150,7 +153,7 @@ export async function makePages({ week, late = false, cache = CACHE, history }) 
     return [...new Set([...mine.slice(i), ...mine.slice(0, i), ...cards])].filter((c) => c.slug !== card.slug).slice(0, 3)
   }
 
-  const facts = countFacts(now.chosen, cards, now.answers, slugs.length)
+  const facts = countFacts(now.chosen, cards, now.answers, slugs.length, RARE)
   const front = cards.find((c) => c.first === c.said.length && c.mentions === c.trials) ?? cards[0]
   const pages = [
     homePage({ card: front, groups, week, opened, waiting, envelope, facts, ...around(front, week) }),
@@ -174,7 +177,7 @@ export async function makePages({ week, late = false, cache = CACHE, history }) 
   for (const s of waiting) files.set(`seals/${s.opens}.json`, JSON.stringify(s, null, 1))
   files.set('envelopes.json', sendList(cards))
   files.set('next.ics', calendar(week))
-  files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => !p.noindex).map((p) => `<url><loc>${esc(absolute(p.path))}</loc><lastmod>${p.week}</lastmod></url>`).join('\n')}\n</urlset>\n`)
+  files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => !p.noindex).map((p) => `<url><loc>${esc(absolute(p.path))}</loc><lastmod>${p.changed ?? p.week}</lastmod></url>`).join('\n')}\n</urlset>\n`)
   files.set('site.webmanifest', JSON.stringify({ name: NAME, short_name: NAME, lang: 'ko', start_url: './', display: 'minimal-ui', background_color: '#ffffff', theme_color: '#ffffff', icons: [192, 512].map((n) => ({ src: `icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })) }))
   files.set('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${absolute('sitemap.xml')}\n`)
   return { files, pages, cards: [...cards.map((card) => ({ card, week })), ...old], groups: [...groups].map(([g, list]) => [g, list.length]), waiting, week }
