@@ -116,6 +116,7 @@ async function opening() {
   const to = Math.round(root.getBoundingClientRect().top + scrollY)
   await Promise.all([calm || wait(430), Promise.race([penFor(card.name), wait(2500)])])
   const pose = lift()
+  pose(0) // 다 펼친 자리에 먼저 그려지면 이름이 한 칸 번쩍인다
   const roll = roller()
   fitName()
   await play(1350, (q) => { roll(mix(from, to, soft(q))); tear.floor = pose(pull(q)); if (q === 1) tear.away = true })
